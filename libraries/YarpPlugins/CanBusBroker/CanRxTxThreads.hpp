@@ -9,8 +9,7 @@
 #include <vector>
 
 #include <yarp/os/Bottle.h>
-#include <yarp/os/Contactable.h>
-#include <yarp/os/PortWriterBuffer.h>
+#include <yarp/os/BufferedPort.h>
 #include <yarp/os/Stamp.h>
 #include <yarp/os/Thread.h>
 
@@ -34,7 +33,7 @@ public:
     //! Constructor.
     CanReaderWriterThread(const std::string & type, const std::string & id, double delay, unsigned int bufferSize)
         : iCanBus(nullptr), iCanBufferFactory(nullptr),
-          dumpPort(nullptr), dumpWriter(nullptr), dumpMutex(nullptr), busLoadMonitor(nullptr),
+          dumpPort(nullptr), dumpMutex(nullptr), busLoadMonitor(nullptr),
           bufferSize(bufferSize), delay(delay), type(type), id(id)
     { }
 
@@ -61,15 +60,15 @@ public:
     //! Configure CAN interface handles.
     void setCanHandles(yarp::dev::ICanBus * iCanBus, yarp::dev::ICanBufferFactory * iCanBufferFactory)
     {
-        this->iCanBus = iCanBus; this->iCanBufferFactory = iCanBufferFactory;
+        this->iCanBus = iCanBus;
+        this->iCanBufferFactory = iCanBufferFactory;
     }
 
     //! Attach YARP port writer for CAN message dumping.
-    void attachDumpWriter(yarp::os::Contactable * dumpPort,
-                          yarp::os::PortWriterBuffer<yarp::os::Bottle> * dumpWriter,
-                          std::mutex * dumpMutex)
+    void attachDumpWriter(yarp::os::BufferedPort<yarp::os::Bottle> * dumpPort, std::mutex * dumpMutex)
     {
-        this->dumpPort = dumpPort; this->dumpWriter = dumpWriter; this->dumpMutex = dumpMutex;
+        this->dumpPort = dumpPort;
+        this->dumpMutex = dumpMutex;
     }
 
     //! Attach CAN bus load monitor.
@@ -80,20 +79,19 @@ protected:
     //! Dump a CAN message to a YARP bottle.
     static void dumpMessage(const can_message & msg, yarp::os::Bottle & b);
 
-    yarp::dev::ICanBus * iCanBus;
-    yarp::dev::ICanBufferFactory * iCanBufferFactory;
+    yarp::dev::ICanBus * iCanBus {nullptr};
+    yarp::dev::ICanBufferFactory * iCanBufferFactory {nullptr};
     yarp::dev::CanBuffer canBuffer;
 
-    yarp::os::Contactable * dumpPort;
-    yarp::os::PortWriterBuffer<yarp::os::Bottle> * dumpWriter;
-    std::mutex * dumpMutex;
+    yarp::os::BufferedPort<yarp::os::Bottle> * dumpPort {nullptr};
+    std::mutex * dumpMutex {nullptr};
 
     yarp::os::Stamp lastStamp;
 
-    ICanMessageNotifier * busLoadMonitor;
+    ICanMessageNotifier * busLoadMonitor {nullptr};
 
-    unsigned int bufferSize;
-    double delay;
+    unsigned int bufferSize {0};
+    double delay {0.0};
 
 private:
     std::string type;
@@ -128,7 +126,7 @@ public:
 private:
     std::vector<ICanBusSharer *> handles;
     std::unordered_map<unsigned int, ICanBusSharer *> canIdToHandle;
-    ICanMessageNotifier * canMessageNotifier;
+    ICanMessageNotifier * canMessageNotifier {nullptr};
 };
 
 /**
@@ -160,8 +158,8 @@ private:
     //! In case a write did not succeed, rearrange the CAN message buffer.
     void handlePartialWrite(unsigned int sent);
 
-    unsigned int preparedMessages;
-    ICanSenderDelegate * sender;
+    unsigned int preparedMessages {0};
+    ICanSenderDelegate * sender {nullptr};
     mutable std::mutex bufferMutex;
 };
 

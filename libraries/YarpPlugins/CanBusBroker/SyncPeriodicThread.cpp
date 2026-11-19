@@ -13,15 +13,14 @@ using namespace roboticslab;
 SyncPeriodicThread::SyncPeriodicThread(std::vector<SingleBusBroker *> & _brokers, FutureTaskFactory * _taskFactory)
     : yarp::os::PeriodicThread(1.0, yarp::os::ShouldUseSystemClock::Yes, yarp::os::PeriodicThreadClock::Absolute),
       brokers(_brokers),
-      taskFactory(_taskFactory),
-      syncObserver(nullptr)
+      taskFactory(_taskFactory)
 {}
 
 // -----------------------------------------------------------------------------
 
 SyncPeriodicThread::~SyncPeriodicThread()
 {
-    if (syncPort.isOpen())
+    if (!syncPort.isClosed())
     {
         syncPort.interrupt();
         syncPort.close();
@@ -35,7 +34,6 @@ SyncPeriodicThread::~SyncPeriodicThread()
 bool SyncPeriodicThread::openPort(const std::string & name)
 {
     syncPort.setWriteOnly();
-    syncWriter.attach(syncPort);
     return syncPort.open(name);
 }
 
@@ -63,17 +61,17 @@ void SyncPeriodicThread::run()
 
     task->dispatch();
 
-    if (syncPort.isOpen())
+    if (!syncPort.isClosed())
     {
         double sec;
         double nsec = std::modf(now, &sec) * 1e9;
 
-        syncWriter.prepare() = {
+        syncPort.prepare() = {
             yarp::os::Value(static_cast<std::int32_t>(sec)),
             yarp::os::Value(static_cast<std::int32_t>(nsec))
         };
 
-        syncWriter.write(true);
+        syncPort.write(true);
     }
 
     if (syncObserver)

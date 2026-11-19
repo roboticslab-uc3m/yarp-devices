@@ -14,12 +14,7 @@ using namespace roboticslab;
 // -----------------------------------------------------------------------------
 
 SingleBusBroker::SingleBusBroker(const std::string & _name)
-    : name(_name),
-      readerThread(nullptr),
-      writerThread(nullptr),
-      iCanBus(nullptr),
-      iCanBufferFactory(nullptr),
-      busLoadMonitor(nullptr)
+    : name(_name)
 { }
 
 // -----------------------------------------------------------------------------
@@ -29,7 +24,7 @@ SingleBusBroker::~SingleBusBroker()
     stopThreads();
 
     dumpPort.close();
-    sendPort.close();
+    commandPort.close();
     sdoPort.close();
     busLoadPort.close();
 
@@ -134,7 +129,7 @@ bool SingleBusBroker::createPorts(const std::string & prefix)
         return false;
     }
 
-    if (!sendPort.open(prefix + "/send:i"))
+    if (!commandPort.open(prefix + "/send:i"))
     {
         yCWarning(CBB) << "Cannot open send port";
         return false;
@@ -154,7 +149,7 @@ bool SingleBusBroker::createPorts(const std::string & prefix)
 
     if (readerThread)
     {
-        readerThread->attachDumpWriter(&dumpPort, &dumpWriter, &dumpMutex);
+        readerThread->attachDumpWriter(&dumpPort, &dumpMutex);
         readerThread->attachCanNotifier(&sdoReplier);
 
         if (busLoadMonitor)
@@ -165,7 +160,7 @@ bool SingleBusBroker::createPorts(const std::string & prefix)
 
     if (writerThread)
     {
-        writerThread->attachDumpWriter(&dumpPort, &dumpWriter, &dumpMutex);
+        writerThread->attachDumpWriter(&dumpPort, &dumpMutex);
 
         if (busLoadMonitor)
         {
@@ -176,18 +171,16 @@ bool SingleBusBroker::createPorts(const std::string & prefix)
     }
 
     dumpPort.setWriteOnly();
-    dumpWriter.attach(dumpPort);
 
-    sendPort.setOutputMode(false);
-    commandReader.attach(sendPort);
-    commandReader.useCallback(*this);
+    commandPort.setOutputMode(false);
+    commandPort.useCallback(*this);
 
     sdoPort.setReader(sdoReplier);
 
     if (busLoadMonitor)
     {
         busLoadPort.setInputMode(false);
-        busLoadMonitor->attach(busLoadPort);
+        busLoadMonitor->setPort(&busLoadPort);
     }
 
     return true;
@@ -241,8 +234,9 @@ bool SingleBusBroker::startThreads()
 
 bool SingleBusBroker::stopThreads()
 {
-    sendPort.interrupt();
-    commandReader.disableCallback();
+    commandPort.interrupt();
+    commandPort.disableCallback();
+
     sdoPort.interrupt();
 
     if (busLoadMonitor && busLoadMonitor->isRunning())

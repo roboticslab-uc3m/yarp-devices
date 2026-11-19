@@ -6,8 +6,8 @@
 #include <atomic>
 
 #include <yarp/os/Bottle.h>
+#include <yarp/os/BufferedPort.h>
 #include <yarp/os/PeriodicThread.h>
-#include <yarp/os/PortWriterBuffer.h>
 
 #include "ICanMessageNotifier.hpp"
 
@@ -35,13 +35,15 @@ private:
  * @ingroup CanBusBroker
  * @brief Periodically sends CAN bus load stats through a YARP port.
  */
-class BusLoadMonitor final : public yarp::os::PeriodicThread,
-                             public yarp::os::PortWriterBuffer<yarp::os::Bottle>
+class BusLoadMonitor final : public yarp::os::PeriodicThread
 {
 public:
     //! Constructor.
-    BusLoadMonitor(double period) : yarp::os::PeriodicThread(period), bitrate(1.0)
+    BusLoadMonitor(double period) : yarp::os::PeriodicThread(period)
     { }
+
+    void setPort(yarp::os::BufferedPort<yarp::os::Bottle> * port)
+    { this->port = port; }
 
     void setBitrate(unsigned int bitrate)
     { this->bitrate = bitrate; }
@@ -57,7 +59,8 @@ protected:
     void run() override;
 
 private:
-    unsigned int bitrate;
+    yarp::os::BufferedPort<yarp::os::Bottle> * port {nullptr};
+    unsigned int bitrate {1};
 
     OneWayMonitor readMonitor;
     OneWayMonitor writeMonitor;

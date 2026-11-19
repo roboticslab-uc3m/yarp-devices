@@ -55,17 +55,16 @@ bool DumpCanBus::configure(yarp::os::ResourceFinder & rf)
         return false;
     }
 
-    portReader.attach(port);
-    portReader.useCallback(*this);
-    portReader.setStrict();
+    port.useCallback(*this);
+    port.setStrict();
 
     return true;
 }
 
 bool DumpCanBus::close()
 {
-    portReader.interrupt();
-    portReader.disableCallback();
+    port.interrupt();
+    port.disableCallback();
     port.close();
     return true;
 }

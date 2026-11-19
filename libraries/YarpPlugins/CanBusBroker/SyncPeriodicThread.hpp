@@ -7,9 +7,8 @@
 #include <vector>
 
 #include <yarp/os/Bottle.h>
+#include <yarp/os/BufferedPort.h>
 #include <yarp/os/PeriodicThread.h>
-#include <yarp/os/Port.h>
-#include <yarp/os/PortWriterBuffer.h>
 
 #include "FutureTask.hpp"
 #include "SingleBusBroker.hpp"
@@ -46,10 +45,9 @@ public:
 
 private:
     std::vector<SingleBusBroker *> & brokers;
-    FutureTaskFactory * taskFactory;
-    TypedStateObserver<double> * syncObserver;
-    yarp::os::Port syncPort;
-    yarp::os::PortWriterBuffer<yarp::os::Bottle> syncWriter;
+    FutureTaskFactory * taskFactory {nullptr};
+    TypedStateObserver<double> * syncObserver {nullptr};
+    yarp::os::BufferedPort<yarp::os::Bottle> syncPort;
 };
 
 } // namespace roboticslab

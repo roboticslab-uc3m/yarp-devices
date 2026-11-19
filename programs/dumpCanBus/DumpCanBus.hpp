@@ -4,8 +4,7 @@
 #define __DUMP_CAN_BUS_HPP__
 
 #include <yarp/os/Bottle.h>
-#include <yarp/os/Port.h>
-#include <yarp/os/PortReaderBuffer.h>
+#include <yarp/os/BufferedPort.h>
 #include <yarp/os/Stamp.h>
 #include <yarp/os/RFModule.h>
 #include <yarp/os/TypedReaderCallback.h>
@@ -36,10 +35,9 @@ public:
 private:
     void printMessage(const yarp::os::Bottle & b, const yarp::os::Stamp & stamp);
 
-    yarp::os::Port port;
-    yarp::os::PortReaderBuffer<yarp::os::Bottle> portReader;
-    bool useCanOpen;
-    bool printTimestamp;
+    yarp::os::BufferedPort<yarp::os::Bottle> port;
+    bool useCanOpen {true};
+    bool printTimestamp {false};
 };
 
 } // namespace roboticslab

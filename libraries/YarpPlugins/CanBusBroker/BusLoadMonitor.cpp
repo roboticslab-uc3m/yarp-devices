@@ -42,13 +42,13 @@ void BusLoadMonitor::run()
 
     double limit = bitrate * getPeriod(); // bits per each thread step
 
-    auto & b = prepare();
+    auto & b = port->prepare();
     b.clear();
     b.addFloat64(readBits / limit);
     b.addFloat64(writtenBits / limit);
     b.addFloat64(overallBits / limit);
 
-    write();
+    port->write();
 }
 
 // -----------------------------------------------------------------------------

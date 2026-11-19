@@ -7,9 +7,7 @@
 #include <string>
 
 #include <yarp/os/Bottle.h>
-#include <yarp/os/Port.h>
-#include <yarp/os/PortReaderBuffer.h>
-#include <yarp/os/PortWriterBuffer.h>
+#include <yarp/os/BufferedPort.h>
 #include <yarp/os/RpcServer.h>
 #include <yarp/os/Searchable.h>
 #include <yarp/os/TypedReaderCallback.h>
@@ -81,24 +79,22 @@ private:
 
     std::string name;
 
-    CanReaderThread * readerThread;
-    CanWriterThread * writerThread;
+    CanReaderThread * readerThread {nullptr};
+    CanWriterThread * writerThread {nullptr};
 
-    yarp::dev::ICanBus * iCanBus;
-    yarp::dev::ICanBufferFactory * iCanBufferFactory;
+    yarp::dev::ICanBus * iCanBus {nullptr};
+    yarp::dev::ICanBufferFactory * iCanBufferFactory {nullptr};
 
-    yarp::os::Port dumpPort;
-    yarp::os::PortWriterBuffer<yarp::os::Bottle> dumpWriter;
+    yarp::os::BufferedPort<yarp::os::Bottle> dumpPort;
     std::mutex dumpMutex;
 
-    yarp::os::Port sendPort;
-    yarp::os::PortReaderBuffer<yarp::os::Bottle> commandReader;
+    yarp::os::BufferedPort<yarp::os::Bottle> commandPort;
 
     yarp::os::RpcServer sdoPort;
     SdoReplier sdoReplier;
 
-    yarp::os::Port busLoadPort;
-    BusLoadMonitor * busLoadMonitor;
+    yarp::os::BufferedPort<yarp::os::Bottle> busLoadPort;
+    BusLoadMonitor * busLoadMonitor {nullptr};
 };
 
 } // namespace roboticslab
