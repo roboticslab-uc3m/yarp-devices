@@ -193,15 +193,14 @@ void TechnosoftIposBase::interpretCer(std::uint16_t cer)
 
 void TechnosoftIposBase::interpretStatusword(std::uint16_t statusword)
 {
-    switch (DriveStatusMachine::parseStatusword(statusword))
+    if (auto parsed = DriveStatusMachine::parseStatusword(statusword);
+        parsed == DriveState::FAULT_REACTION_ACTIVE || parsed == DriveState::FAULT)
     {
-    case DriveState::FAULT_REACTION_ACTIVE:
-    case DriveState::FAULT:
         actualControlMode = VOCAB_CM_HW_FAULT;
-        break;
-    case DriveState::SWITCHED_ON:
+    }
+    else if (parsed == DriveState::SWITCHED_ON)
+    {
         actualControlMode = VOCAB_CM_IDLE;
-        break;
     }
 
     report_storage report{"status", statusword, can->driveStatus()->statusword()};
