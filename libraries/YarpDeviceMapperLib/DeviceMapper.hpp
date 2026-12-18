@@ -11,6 +11,7 @@
 #include <tuple>
 #include <typeindex>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include <yarp/conf/version.h>
@@ -190,21 +191,26 @@ public:
         // store shared/ref sub-vectors so they remain alive and can be copied back
         struct DeviceSubSlice
         {
-            int offset;
+            std::size_t offset;
+            std::size_t size;
             std::vector<Elem> sub_vec;
         };
 
         auto slices = std::make_shared<std::vector<DeviceSubSlice>>();
+        slices->reserve(devices.size()); // avoid invalidation of references on push_back
 
         for (auto i = 0; i < devices.size(); i++)
         {
             auto [device, offset] = devices[i];
-            auto * p = device ? device->template getHandle<T>() : nullptr;
 
-            if (p)
+            if (auto * p = device ? device->template getHandle<T>() : nullptr; p)
             {
-                auto next_offset = (i + 1 < devices.size()) ? std::get<1>(devices[i + 1]) : vec.size();
-                slices->push_back({offset, std::vector(vec.begin() + offset, vec.begin() + next_offset)});
+                const auto next_offset = (i + 1 < devices.size())
+                    ? static_cast<std::size_t>(std::get<1>(devices[i + 1]))
+                    : static_cast<std::size_t>(getControlledAxes());
+                const auto u_offset = static_cast<std::size_t>(offset);
+                const auto size = next_offset - u_offset;
+                slices->push_back({u_offset, size, std::vector<Elem>(size)});
                 ok |= (task->add(p, fn, std::ref(slices->back().sub_vec)), true);
             }
         }
@@ -213,10 +219,19 @@ public:
 
         if (ok)
         {
+            std::vector<Elem> output(getControlledAxes());
+
             for (const auto & slice : *slices)
             {
-                std::copy(slice.sub_vec.begin(), slice.sub_vec.end(), vec.begin() + slice.offset);
+                if (slice.sub_vec.size() != slice.size)
+                {
+                    return yarp::dev::ReturnValue_error_method_failed;
+                }
+
+                std::copy(slice.sub_vec.begin(), slice.sub_vec.end(), output.begin() + slice.offset);
             }
+
+            vec = std::move(output);
         }
 
         return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
@@ -229,6 +244,11 @@ public:
     template<typename T, typename Elem>
     yarp::dev::ReturnValue mapAllJoints(motor_all_joints_const_vec_fn<T, Elem> fn, const std::vector<Elem> & vec)
     {
+        if (vec.size() != getControlledAxes())
+        {
+            return yarp::dev::ReturnValue_error_method_failed;
+        }
+
         auto task = createTask();
         bool ok = false;
         const auto & devices = getMotorDevicesWithOffsets();
@@ -236,9 +256,8 @@ public:
         for (auto i = 0; i < devices.size(); i++)
         {
             auto [device, offset] = devices[i];
-            auto * p = device ? device->template getHandle<T>() : nullptr;
 
-            if (p)
+            if (auto * p = device ? device->template getHandle<T>() : nullptr; p)
             {
                 auto next_offset = (i + 1 < devices.size()) ? std::get<1>(devices[i + 1]) : vec.size();
                 ok |= (task->add(p, fn, std::vector(vec.begin() + offset, vec.begin() + next_offset)), true);
@@ -290,30 +309,29 @@ public:
         };
 
         auto slices = std::make_shared<std::vector<SliceInfo>>();
-        slices->reserve(devices.size());
+        slices->reserve(devices.size()); // avoid invalidation of references on push_back
 
         for (const auto & [device, localIndices, globalIndex] : devices)
         {
-            auto * p = device ? device->template getHandle<T>() : nullptr;
-
-            if (p)
+            if (auto * p = device ? device->template getHandle<T>() : nullptr; p)
             {
                 SliceInfo info;
                 info.local_indices = localIndices;
                 info.global_indices.reserve(localIndices.size());
-                info.sub_vec.reserve(localIndices.size());
+                info.sub_vec.resize(localIndices.size());
 
-                // extract current elements corresponding to the targeted global joints
                 for (auto i = 0; i < localIndices.size(); ++i)
                 {
-                    auto g_idx = globalIndex + i; // or the global joint index for this element
-                    info.global_indices.push_back(g_idx);
-                    info.sub_vec.push_back(vec[g_idx]);
+                    info.global_indices.push_back(globalIndex + i);
                 }
 
                 slices->push_back(std::move(info));
                 auto & current = slices->back();
                 ok &= (task->add(p, fn, std::cref(current.local_indices), std::ref(current.sub_vec)), true);
+            }
+            else
+            {
+                ok = false;
             }
         }
 
@@ -321,13 +339,22 @@ public:
 
         if (ok)
         {
+            std::vector<Elem> output(joints.size());
+
             for (const auto & slice : *slices)
             {
+                if (slice.sub_vec.size() != slice.global_indices.size())
+                {
+                    return yarp::dev::ReturnValue_error_method_failed;
+                }
+
                 for (auto i = 0; i < slice.sub_vec.size(); ++i)
                 {
-                    vec[slice.global_indices[i]] = slice.sub_vec[i];
+                    output[slice.global_indices[i]] = slice.sub_vec[i];
                 }
             }
+
+            vec = std::move(output);
         }
 
         return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
@@ -340,6 +367,11 @@ public:
     template<typename T, typename Elem>
     yarp::dev::ReturnValue mapJointGroup(motor_multi_joints_const_vec_fn<T, Elem> fn, const std::vector<int> & joints, const std::vector<Elem> & vec)
     {
+        if (vec.size() != joints.size())
+        {
+            return yarp::dev::ReturnValue_error_method_failed;
+        }
+
         auto task = createTask();
         auto devices = getMotorDevicesWithIndices(joints.size(), joints.data());
         bool ok = true;
@@ -351,13 +383,11 @@ public:
         };
 
         auto slices = std::make_shared<std::vector<SliceInfo>>();
-        slices->reserve(devices.size());
+        slices->reserve(devices.size()); // avoid invalidation of references on push_back
 
         for (const auto & [device, localIndices, globalIndex] : devices)
         {
-            auto * p = device->template getHandle<T>();
-
-            if (p)
+            if (auto * p = device->template getHandle<T>(); p)
             {
                 SliceInfo info;
                 info.local_indices = localIndices;
@@ -371,6 +401,10 @@ public:
                 slices->push_back(std::move(info));
                 auto & current = slices->back();
                 ok &= (task->add(p, fn, std::cref(current.local_indices), std::cref(current.sub_vec)), true);
+            }
+            else
+            {
+                ok = false;
             }
         }
 
