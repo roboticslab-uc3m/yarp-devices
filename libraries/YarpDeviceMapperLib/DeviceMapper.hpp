@@ -134,61 +134,34 @@ public:
     int getControlledAxes() const
     { return totalAxes; }
 
-    //! Alias for a single-joint command. See class description.
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
+    //! Aliases for a single-joint command. See class description.
     template<typename T, typename... T_ref>
     using motor_single_joint_fn = yarp::dev::ReturnValue (T::*)(int, T_ref...);
 
     template<typename T, typename... T_ref>
     using motor_single_joint_const_fn = yarp::dev::ReturnValue (T::*)(int, T_ref...) const;
-#else
-    template<typename T, typename... T_ref>
-    using motor_single_joint_fn = bool (T::*)(int, T_ref...);
-#endif
 
     //! Single-joint non-const command mapping. See class description.
     template<typename T, typename... T_ref, typename... Args>
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     yarp::dev::ReturnValue mapSingleJoint(motor_single_joint_fn<T, T_ref...> fn, int j, Args &&... args)
-#else
-    bool mapSingleJoint(motor_single_joint_fn<T, T_ref...> fn, int j, Args &&... args)
-#endif
     {
-        auto [device, offset] = getMotorDevice(j);
-        auto * p = device ? device->getHandle<T>() : nullptr;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-        return p ? std::invoke(fn, p, offset, std::forward<Args>(args)...) : yarp::dev::ReturnValue_error_method_failed;
-#else
-        return p && std::invoke(fn, p, offset, std::forward<Args>(args)...);
-#endif
+        return mapSingleJointImpl<T>(fn, j, std::forward<Args>(args)...);
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     //! Single-joint const command mapping. See class description.
     template<typename T, typename... T_ref, typename... Args>
     yarp::dev::ReturnValue mapSingleJoint(motor_single_joint_const_fn<T, T_ref...> fn, int j, Args &&... args) const
     {
-        auto [device, offset] = getMotorDevice(j);
-        auto * p = device ? device->getHandle<T>() : nullptr;
-        return p ? std::invoke(fn, p, offset, std::forward<Args>(args)...) : yarp::dev::ReturnValue_error_method_failed;
+        return mapSingleJointImpl<T>(fn, j, std::forward<Args>(args)...);
     }
-#endif
 
     //! Alias for a full-joint command. See class description.
     template<typename T, typename... T_refs>
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     using motor_all_joints_fn = yarp::dev::ReturnValue (T::*)(T_refs *...);
-#else
-    using motor_all_joints_fn = bool (T::*)(T_refs *...);
-#endif
 
     //! Full-joint command mapping. See class description.
     template<typename T, typename... T_refs>
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     yarp::dev::ReturnValue mapAllJoints(motor_all_joints_fn<T, T_refs...> fn, T_refs *... refs)
-#else
-    bool mapAllJoints(motor_all_joints_fn<T, T_refs...> fn, T_refs *... refs)
-#endif
     {
         auto task = createTask();
         bool ok = false;
@@ -200,14 +173,9 @@ public:
         }
 
         // at least one targeted device must implement the 'T' iface
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return ok && task->dispatch() ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-        return ok && task->dispatch();
-#endif
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     template<typename T, typename Elem>
     using motor_all_joints_vec_fn = yarp::dev::ReturnValue (T::*)(std::vector<Elem> &);
 
@@ -279,23 +247,14 @@ public:
 
         return ok && task->dispatch() ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
     }
-#endif
 
     //! Alias for a joint-group command. See class description.
     template<typename T, typename... T_refs>
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     using motor_multi_joints_fn = yarp::dev::ReturnValue (T::*)(int, const int *, T_refs *...);
-#else
-    using motor_multi_joints_fn = bool (T::*)(int, const int *, T_refs *...);
-#endif
 
     //! Joint-group command mapping. See class description.
     template<typename T, typename... T_refs>
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     yarp::dev::ReturnValue mapJointGroup(motor_multi_joints_fn<T, T_refs...> fn, int n_joint, const int * joints, T_refs *... refs)
-#else
-    bool mapJointGroup(motor_multi_joints_fn<T, T_refs...> fn, int n_joint, const int * joints, T_refs *... refs)
-#endif
     {
         auto task = createTask();
         auto devices = getMotorDevicesWithIndices(n_joint, joints); // extend lifetime of vector of local indices
@@ -308,14 +267,9 @@ public:
         }
 
         // all targeted devices must implement the 'T' iface
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return ok && task->dispatch() ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-        return ok && task->dispatch();
-#endif
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     template<typename T, typename Elem>
     using motor_multi_joints_vec_fn = yarp::dev::ReturnValue (T::*)(const std::vector<int> &, std::vector<Elem> &);
 
@@ -422,11 +376,10 @@ public:
 
         return ok && task->dispatch() ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
     }
-#endif
 
     //! Retrieve the number of connected sensors of the specified type across all subdevices.
     template<typename T>
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getConnectedSensors(std::size_t & num) const
 #else
     std::size_t getConnectedSensors() const
@@ -435,7 +388,7 @@ public:
         // operator[] will insert a default-constructed value if not found
         if (auto it = connectedSensors.find(typeid(T)); it != connectedSensors.cend())
         {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
             num = it->second;
             return yarp::dev::ReturnValue_ok;
 #else
@@ -443,7 +396,7 @@ public:
 #endif
         }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         return yarp::dev::ReturnValue_error_method_failed;
 #else
         return 0;
@@ -499,7 +452,7 @@ public:
     }
 
     template<typename T, typename... T_out_params>
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     using sensor_output_fn = yarp::dev::ReturnValue (T::*)(std::size_t, T_out_params &...) const;
 #else
     using sensor_output_fn = bool (T::*)(std::size_t, T_out_params &...) const;
@@ -510,7 +463,7 @@ public:
       * @return True whether everything went fine, false otherwise.
       */
     template<typename T, typename... T_out_params>
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getSensorOutput(sensor_output_fn<T, T_out_params...> fn, std::size_t index, T_out_params &... params) const
 #else
     bool getSensorOutput(sensor_output_fn<T, T_out_params...> fn, std::size_t index, T_out_params &... params) const
@@ -518,7 +471,7 @@ public:
     {
         auto [device, offset] = getSensorDevice<T>(index);
         auto * p = device->template getHandle<T>();
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         return p ? std::invoke(fn, p, offset, params...) : yarp::dev::ReturnValue_error_method_failed;
 #else
         return p ? std::invoke(fn, p, offset, params...) : false;
@@ -526,6 +479,14 @@ public:
     }
 
 private:
+    template<typename T, typename Fn, typename... Args>
+    yarp::dev::ReturnValue mapSingleJointImpl(Fn fn, int j, Args &&... args) const
+    {
+        auto [device, offset] = getMotorDevice(j);
+        auto * p = device ? device->getHandle<T>() : nullptr;
+        return p ? std::invoke(fn, p, offset, std::forward<Args>(args)...) : yarp::dev::ReturnValue_error_method_failed;
+    }
+
     static const int getSensorFailureStatus();
 
     using dev_index_offset_t = std::tuple<int, int, int>;

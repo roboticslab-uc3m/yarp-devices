@@ -10,11 +10,7 @@ using namespace roboticslab;
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposBase::setPosLimitsRaw(int axis, double min, double max)
-#else
-bool TechnosoftIposBase::setLimitsRaw(int axis, double min, double max)
-#endif
 {
     CHECK_JOINT(axis);
 
@@ -33,12 +29,7 @@ bool TechnosoftIposBase::setLimitsRaw(int axis, double min, double max)
         okMax = true;
     }
 
-    return okMin && okMax
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-        ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-        ;
-#endif
+    return okMin && okMax ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
 }
 
 // -----------------------------------------------------------------------------
@@ -65,11 +56,7 @@ bool TechnosoftIposBase::setPosLimitRaw(double limit, bool isMin)
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposBase::getPosLimitsRaw(int axis, double * min, double * max)
-#else
-bool TechnosoftIposBase::getLimitsRaw(int axis, double * min, double * max)
-#endif
 {
     CHECK_JOINT(axis);
 
@@ -77,19 +64,11 @@ bool TechnosoftIposBase::getLimitsRaw(int axis, double * min, double * max)
     {
         *min = this->min;
         *max = this->max;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_ok;
-#else
-        return true;
-#endif
     }
 
     return getPosLimitRaw(min, true) && getPosLimitRaw(max, false)
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-        ;
-#endif
 }
 
 // -----------------------------------------------------------------------------
@@ -117,11 +96,7 @@ bool TechnosoftIposBase::getPosLimitRaw(double * limit, bool isMin)
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposBase::setVelLimitsRaw(int axis, double min, double max)
-#else
-bool TechnosoftIposBase::setVelLimitsRaw(int axis, double min, double max)
-#endif
 {
     CHECK_JOINT(axis);
 
@@ -132,30 +107,18 @@ bool TechnosoftIposBase::setVelLimitsRaw(int axis, double min, double max)
         yCIWarning(IPOS, id()) << "Minimum value not equal to negative maximum value";
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return yarp::dev::ReturnValue_ok;
-#else
-    return true;
-#endif
 }
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposBase::getVelLimitsRaw(int axis, double * min, double * max)
-#else
-bool TechnosoftIposBase::getVelLimitsRaw(int axis, double * min, double * max)
-#endif
 {
     CHECK_JOINT(axis);
 
     *min = -maxVel;
     *max = maxVel;
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return yarp::dev::ReturnValue_ok;
-#else
-    return true;
-#endif
 }
 
 // -----------------------------------------------------------------------------

@@ -11,7 +11,6 @@
 #include <string>
 
 #include <yarp/conf/numeric.h>
-#include <yarp/conf/version.h>
 
 #include <yarp/os/Timer.h>
 
@@ -43,13 +42,8 @@
 
 #include "TechnosoftIpos_ParamsParser.h"
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 #define CHECK_JOINT(j) do { if (std::size_t ax; getAxes(ax), (j) < 0 || (j) >= ax) return yarp::dev::ReturnValue_error_input_out_of_bounds; } while (0)
 #define CHECK_MODE(mode) do { if ((mode) != actualControlMode) return yarp::dev::ReturnValue_error_not_ready; } while (0)
-#else
-#define CHECK_JOINT(j) do { if (int ax; getAxes(&ax), (j) < 0 || (j) >= ax) return false; } while (0)
-#define CHECK_MODE(mode) do { if ((mode) != actualControlMode) return false; } while (0)
-#endif
 
 namespace roboticslab
 {
@@ -79,16 +73,6 @@ class TechnosoftIposBase : public yarp::dev::DeviceDriver,
 {
 public:
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    using return_t = yarp::dev::ReturnValue;
-
-    constexpr static auto ret_not_ok = return_t::return_code::return_value_error_not_implemented_by_device;
-#else
-    using return_t = bool;
-
-    constexpr static auto ret_not_ok = false;
-#endif
-
     TechnosoftIposBase(const TechnosoftIpos_ParamsParser & _params)
         : params(_params)
     {}
@@ -109,479 +93,382 @@ public:
 
     //  --------- IAxisInfoRaw declarations. Implementation in IAxisInfoRawImpl.cpp ---------
 
-    return_t getAxisNameRaw(int axis, std::string & name) override;
-    return_t getJointTypeRaw(int axis, yarp::dev::JointTypeEnum & type) override;
+    yarp::dev::ReturnValue getAxisNameRaw(int axis, std::string & name) override;
+    yarp::dev::ReturnValue getJointTypeRaw(int axis, yarp::dev::JointTypeEnum & type) override;
 
     //  --------- IControlLimitsRaw declarations. Implementation in IControlLimitsRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t setPosLimitsRaw(int axis, double min, double max) override;
-    return_t getPosLimitsRaw(int axis, double * min, double * max) override;
-#else
-    return_t setLimitsRaw(int axis, double min, double max) override;
-    return_t getLimitsRaw(int axis, double * min, double * max) override;
-#endif
-    return_t setVelLimitsRaw(int axis, double min, double max) override;
-    return_t getVelLimitsRaw(int axis, double * min, double * max) override;
+    yarp::dev::ReturnValue setPosLimitsRaw(int axis, double min, double max) override;
+    yarp::dev::ReturnValue getPosLimitsRaw(int axis, double * min, double * max) override;
+    yarp::dev::ReturnValue setVelLimitsRaw(int axis, double min, double max) override;
+    yarp::dev::ReturnValue getVelLimitsRaw(int axis, double * min, double * max) override;
 
     //  --------- IControlModeRaw declarations. Implementation in IControlModeRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getControlModesRaw(std::vector<yarp::dev::ControlModeEnum> & modes) override
+    yarp::dev::ReturnValue getControlModesRaw(std::vector<yarp::dev::ControlModeEnum> & modes) override
     { return getControlModeRaw(0, modes[0]); }
 
-    return_t getControlModesRaw(const std::vector<int> & joints, std::vector<yarp::dev::ControlModeEnum> & modes) override
+    yarp::dev::ReturnValue getControlModesRaw(const std::vector<int> & joints, std::vector<yarp::dev::ControlModeEnum> & modes) override
     { return getControlModeRaw(joints[0], modes[0]); }
 
-    return_t setControlModesRaw(const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override
+    yarp::dev::ReturnValue setControlModesRaw(const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override
     { return setControlModeRaw(0, modes[0]); }
 
-    return_t setControlModesRaw(const std::vector<int> & joints, const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override
+    yarp::dev::ReturnValue setControlModesRaw(const std::vector<int> & joints, const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override
     { return setControlModeRaw(joints[0], modes[0]); }
-#else
-    return_t getControlModesRaw(int * modes) override
-    { return getControlModeRaw(0, &modes[0]); }
-
-    return_t getControlModesRaw(int n_joint, const int * joints, int * modes) override
-    { return getControlModeRaw(joints[0], &modes[0]); }
-
-    return_t setControlModesRaw(int * modes) override
-    { return setControlModeRaw(0, modes[0]); }
-
-    return_t setControlModesRaw(int n_joint, const int * joints, int * modes) override
-    { return setControlModeRaw(joints[0], modes[0]); }
-#endif
 
     //  --------- ICurrentControlRaw declarations. Implementation in ICurrentControlRawImpl.cpp ---------
 
-    return_t getCurrentRaw(int m, double * curr) override;
+    yarp::dev::ReturnValue getCurrentRaw(int m, double * curr) override;
 
-    return_t getCurrentsRaw(double * currs) override
+    yarp::dev::ReturnValue getCurrentsRaw(double * currs) override
     { return getCurrentRaw(0, &currs[0]); }
 
-    return_t getCurrentRangeRaw(int m, double * min, double * max) override;
+    yarp::dev::ReturnValue getCurrentRangeRaw(int m, double * min, double * max) override;
 
-    return_t getCurrentRangesRaw(double * min, double * max) override
+    yarp::dev::ReturnValue getCurrentRangesRaw(double * min, double * max) override
     { return getCurrentRangeRaw(0, min, max); }
 
-    return_t setRefCurrentRaw(int m, double curr) override;
+    yarp::dev::ReturnValue setRefCurrentRaw(int m, double curr) override;
 
-    return_t setRefCurrentsRaw(const double * currs) override
+    yarp::dev::ReturnValue setRefCurrentsRaw(const double * currs) override
     { return setRefCurrentRaw(0, currs[0]); }
 
-    return_t setRefCurrentsRaw(int n_motor, const int * motors, const double * currs) override
+    yarp::dev::ReturnValue setRefCurrentsRaw(int n_motor, const int * motors, const double * currs) override
     { return setRefCurrentRaw(motors[0], currs[0]); }
 
-    return_t getRefCurrentRaw(int m, double * curr) override;
+    yarp::dev::ReturnValue getRefCurrentRaw(int m, double * curr) override;
 
-    return_t getRefCurrentsRaw(double * currs) override
+    yarp::dev::ReturnValue getRefCurrentsRaw(double * currs) override
     { return getRefCurrentRaw(0, &currs[0]); }
 
     //  ---------- IEncodersRaw declarations. Implementation in IEncodersRawImpl.cpp ----------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAxes(std::size_t & ax) override;
-#else
-    return_t getAxes(int * ax) override;
-#endif
+    yarp::dev::ReturnValue getAxes(std::size_t & ax) override;
+    yarp::dev::ReturnValue resetEncoderRaw(int j) override;
 
-    return_t resetEncoderRaw(int j) override;
-
-    return_t resetEncodersRaw() override
+    yarp::dev::ReturnValue resetEncodersRaw() override
     { return resetEncoderRaw(0); }
 
-    return_t setEncoderRaw(int j, double val) override;
+    yarp::dev::ReturnValue setEncoderRaw(int j, double val) override;
 
-    return_t setEncodersRaw(const double * vals) override
+    yarp::dev::ReturnValue setEncodersRaw(const double * vals) override
     { return setEncoderRaw(0, vals[0]); }
 
-    return_t getEncoderRaw(int j, double * v) override;
+    yarp::dev::ReturnValue getEncoderRaw(int j, double * v) override;
 
-    return_t getEncodersRaw(double * encs) override
+    yarp::dev::ReturnValue getEncodersRaw(double * encs) override
     { return getEncoderRaw(0, &encs[0]); }
 
-    return_t getEncoderSpeedRaw(int j, double * sp) override;
+    yarp::dev::ReturnValue getEncoderSpeedRaw(int j, double * sp) override;
 
-    return_t getEncoderSpeedsRaw(double * spds) override
+    yarp::dev::ReturnValue getEncoderSpeedsRaw(double * spds) override
     { return getEncoderSpeedRaw(0, &spds[0]); }
 
-    return_t getEncoderAccelerationRaw(int j, double * spds) override;
+    yarp::dev::ReturnValue getEncoderAccelerationRaw(int j, double * spds) override;
 
-    return_t getEncoderAccelerationsRaw(double * accs) override
+    yarp::dev::ReturnValue getEncoderAccelerationsRaw(double * accs) override
     { return getEncoderAccelerationRaw(0, &accs[0]); }
 
-    return_t getEncoderTimedRaw(int j, double * encs, double * time) override;
+    yarp::dev::ReturnValue getEncoderTimedRaw(int j, double * encs, double * time) override;
 
-    return_t getEncodersTimedRaw(double * encs, double * times) override
+    yarp::dev::ReturnValue getEncodersTimedRaw(double * encs, double * times) override
     { return getEncoderTimedRaw(0, &encs[0], &times[0]); }
 
     //  ---------- IImpedanceControlRaw declarations. Implementation in IImpedanceControlRawImpl.cpp ----------
 
-    return_t getImpedanceRaw(int j, double * stiffness, double * damping) override
+    yarp::dev::ReturnValue getImpedanceRaw(int j, double * stiffness, double * damping) override
     { return ret_not_ok; }
 
-    return_t setImpedanceRaw(int j, double stiffness, double damping) override
+    yarp::dev::ReturnValue setImpedanceRaw(int j, double stiffness, double damping) override
     { return ret_not_ok; }
 
-    return_t setImpedanceOffsetRaw(int j, double offset) override
+    yarp::dev::ReturnValue setImpedanceOffsetRaw(int j, double offset) override
     { return ret_not_ok; }
 
-    return_t getImpedanceOffsetRaw(int j, double * offset) override
+    yarp::dev::ReturnValue getImpedanceOffsetRaw(int j, double * offset) override
     { return ret_not_ok; }
 
-    return_t getCurrentImpedanceLimitRaw(int j, double * min_stiff, double * max_stiff, double * min_damp, double * max_damp) override
+    yarp::dev::ReturnValue getCurrentImpedanceLimitRaw(int j, double * min_stiff, double * max_stiff, double * min_damp, double * max_damp) override
     { return ret_not_ok; }
 
     //  ---------- IInteractionModeRaw declarations. Implementation in IInteractionModeRawImpl.cpp ----------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum & mode) override
+    yarp::dev::ReturnValue getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum & mode) override
     { return ret_not_ok; }
 
-    return_t getInteractionModesRaw(std::vector<yarp::dev::InteractionModeEnum> & modes) override
+    yarp::dev::ReturnValue getInteractionModesRaw(std::vector<yarp::dev::InteractionModeEnum> & modes) override
     { return getInteractionModeRaw(0, modes[0]); }
 
-    return_t getInteractionModesRaw(const std::vector<int> & joints, std::vector<yarp::dev::InteractionModeEnum> & modes) override
+    yarp::dev::ReturnValue getInteractionModesRaw(const std::vector<int> & joints, std::vector<yarp::dev::InteractionModeEnum> & modes) override
     { return getInteractionModeRaw(joints[0], modes[0]); }
 
-    return_t setInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum mode) override
+    yarp::dev::ReturnValue setInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum mode) override
     { return ret_not_ok; }
 
-    return_t setInteractionModesRaw(const std::vector<yarp::dev::InteractionModeEnum> & modes) override
+    yarp::dev::ReturnValue setInteractionModesRaw(const std::vector<yarp::dev::InteractionModeEnum> & modes) override
     { return setInteractionModeRaw(0, modes[0]); }
 
-    return_t setInteractionModesRaw(const std::vector<int> & joints, const std::vector<yarp::dev::InteractionModeEnum> & modes) override
+    yarp::dev::ReturnValue setInteractionModesRaw(const std::vector<int> & joints, const std::vector<yarp::dev::InteractionModeEnum> & modes) override
     { return setInteractionModeRaw(joints[0], modes[0]); }
-#else
-    return_t getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum * mode) override
-    { return ret_not_ok; }
-
-    return_t getInteractionModesRaw(int n_joints, int * joints, yarp::dev::InteractionModeEnum * modes) override
-    { return getInteractionModeRaw(joints[0], &modes[0]); }
-
-    return_t getInteractionModesRaw(yarp::dev::InteractionModeEnum * modes) override
-    { return getInteractionModeRaw(0, &modes[0]); }
-
-    return_t setInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum mode) override
-    { return ret_not_ok; }
-
-    return_t setInteractionModesRaw(int n_joints, int * joints, yarp::dev::InteractionModeEnum * modes) override
-    { return setInteractionModeRaw(joints[0], modes[0]); }
-
-    return_t setInteractionModesRaw(yarp::dev::InteractionModeEnum * modes) override
-    { return setInteractionModeRaw(0, modes[0]); }
-#endif
 
     //  ---------- IJointFaultRaw declarations. Implementation in IJointFaultRawImpl.cpp ----------
 
-    return_t getLastJointFaultRaw(int j, int & fault, std::string & message) override;
+    yarp::dev::ReturnValue getLastJointFaultRaw(int j, int & fault, std::string & message) override;
 
     //  --------- IMotorRaw declarations. Implementation in IMotorRawImpl.cpp ---------
 
-    return_t getNumberOfMotorsRaw(int * num) override;
-    return_t getTemperatureRaw(int m, double * val) override;
-    return_t getTemperaturesRaw(double * vals) override;
-    return_t getTemperatureLimitRaw(int m, double * temp) override;
-    return_t setTemperatureLimitRaw(int m, double temp) override;
-    return_t getGearboxRatioRaw(int m, double * val) override;
-    return_t setGearboxRatioRaw(int m, double val) override;
+    yarp::dev::ReturnValue getNumberOfMotorsRaw(int * num) override;
+    yarp::dev::ReturnValue getTemperatureRaw(int m, double * val) override;
+    yarp::dev::ReturnValue getTemperaturesRaw(double * vals) override;
+    yarp::dev::ReturnValue getTemperatureLimitRaw(int m, double * temp) override;
+    yarp::dev::ReturnValue setTemperatureLimitRaw(int m, double temp) override;
+    yarp::dev::ReturnValue getGearboxRatioRaw(int m, double * val) override;
+    yarp::dev::ReturnValue setGearboxRatioRaw(int m, double val) override;
 
     //  --------- IMotorEncodersRaw declarations. Implementation in IMotorEncodersRawImpl.cpp ---------
 
-    return_t getNumberOfMotorEncodersRaw(int * num) override;
-    return_t resetMotorEncoderRaw(int m) override;
+    yarp::dev::ReturnValue getNumberOfMotorEncodersRaw(int * num) override;
+    yarp::dev::ReturnValue resetMotorEncoderRaw(int m) override;
 
-    return_t resetMotorEncodersRaw() override
+    yarp::dev::ReturnValue resetMotorEncodersRaw() override
     { return resetMotorEncoderRaw(0); }
 
-    return_t setMotorEncoderCountsPerRevolutionRaw(int m, double cpr) override;
-    return_t getMotorEncoderCountsPerRevolutionRaw(int m, double * cpr) override;
-    return_t setMotorEncoderRaw(int m, double val) override;
+    yarp::dev::ReturnValue setMotorEncoderCountsPerRevolutionRaw(int m, double cpr) override;
+    yarp::dev::ReturnValue getMotorEncoderCountsPerRevolutionRaw(int m, double * cpr) override;
+    yarp::dev::ReturnValue setMotorEncoderRaw(int m, double val) override;
 
-    return_t setMotorEncodersRaw(const double * vals) override
+    yarp::dev::ReturnValue setMotorEncodersRaw(const double * vals) override
     { return setMotorEncoderRaw(0, vals[0]); }
 
-    return_t getMotorEncoderRaw(int m, double * v) override;
+    yarp::dev::ReturnValue getMotorEncoderRaw(int m, double * v) override;
 
-    return_t getMotorEncodersRaw(double * encs) override
+    yarp::dev::ReturnValue getMotorEncodersRaw(double * encs) override
     { return getMotorEncoderSpeedRaw(0, &encs[0]); }
 
-    return_t getMotorEncoderTimedRaw(int m, double * encs, double * stamp) override;
+    yarp::dev::ReturnValue getMotorEncoderTimedRaw(int m, double * encs, double * stamp) override;
 
-    return_t getMotorEncodersTimedRaw(double * encs, double * stamps) override
+    yarp::dev::ReturnValue getMotorEncodersTimedRaw(double * encs, double * stamps) override
     { return getMotorEncoderTimedRaw(0, &encs[0], &stamps[0]); }
 
-    return_t getMotorEncoderSpeedRaw(int m, double * sp) override;
+    yarp::dev::ReturnValue getMotorEncoderSpeedRaw(int m, double * sp) override;
 
-    return_t getMotorEncoderSpeedsRaw(double * spds) override
+    yarp::dev::ReturnValue getMotorEncoderSpeedsRaw(double * spds) override
     { return getMotorEncoderSpeedRaw(0, &spds[0]); }
 
-    return_t getMotorEncoderAccelerationRaw(int m, double * spds) override;
+    yarp::dev::ReturnValue getMotorEncoderAccelerationRaw(int m, double * spds) override;
 
-    return_t getMotorEncoderAccelerationsRaw(double * accs) override
+    yarp::dev::ReturnValue getMotorEncoderAccelerationsRaw(double * accs) override
     { return getMotorEncoderAccelerationRaw(0, &accs[0]); }
 
     //  --------- IPidControlRaw declarations. Implementation in IPidControlRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAvailablePidsRaw(int j, std::vector<yarp::dev::PidControlTypeEnum> & avail) override
-    { return ret_not_ok; }
-#endif
-
-    return_t setPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, const yarp::dev::Pid & pid) override
+    yarp::dev::ReturnValue getAvailablePidsRaw(int j, std::vector<yarp::dev::PidControlTypeEnum> & avail) override
     { return ret_not_ok; }
 
-    return_t setPidsRaw(const yarp::dev::PidControlTypeEnum & pidtype, const yarp::dev::Pid * pids) override
+    yarp::dev::ReturnValue setPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, const yarp::dev::Pid & pid) override
+    { return ret_not_ok; }
+
+    yarp::dev::ReturnValue setPidsRaw(const yarp::dev::PidControlTypeEnum & pidtype, const yarp::dev::Pid * pids) override
     { return setPidRaw(pidtype, 0, pids[0]); }
 
-    return_t setPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double ref) override
+    yarp::dev::ReturnValue setPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double ref) override
     { return ret_not_ok; }
 
-    return_t setPidReferencesRaw(const yarp::dev::PidControlTypeEnum & pidtype, const double * refs) override
+    yarp::dev::ReturnValue setPidReferencesRaw(const yarp::dev::PidControlTypeEnum & pidtype, const double * refs) override
     { return setPidReferenceRaw(pidtype, 0, refs[0]); }
 
-    return_t setPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double limit) override
+    yarp::dev::ReturnValue setPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double limit) override
     { return ret_not_ok; }
 
-    return_t setPidErrorLimitsRaw(const yarp::dev::PidControlTypeEnum & pidtype, const double * limits) override
+    yarp::dev::ReturnValue setPidErrorLimitsRaw(const yarp::dev::PidControlTypeEnum & pidtype, const double * limits) override
     { return setPidErrorLimitRaw(pidtype, 0, limits[0]); }
 
-    return_t getPidErrorRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * err) override
+    yarp::dev::ReturnValue getPidErrorRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * err) override
     { return ret_not_ok; }
 
-    return_t getPidErrorsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * errs) override
+    yarp::dev::ReturnValue getPidErrorsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * errs) override
     { return getPidErrorRaw(pidtype, 0, &errs[0]); }
 
-    return_t getPidOutputRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * out) override
+    yarp::dev::ReturnValue getPidOutputRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * out) override
     { return ret_not_ok; }
 
-    return_t getPidOutputsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * outs) override
+    yarp::dev::ReturnValue getPidOutputsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * outs) override
     { return getPidOutputRaw(pidtype, 0, &outs[0]); }
 
-    return_t getPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::Pid * pid) override
+    yarp::dev::ReturnValue getPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::Pid * pid) override
     { return ret_not_ok; }
 
-    return_t getPidsRaw(const yarp::dev::PidControlTypeEnum & pidtype, yarp::dev::Pid * pids) override
+    yarp::dev::ReturnValue getPidsRaw(const yarp::dev::PidControlTypeEnum & pidtype, yarp::dev::Pid * pids) override
     { return getPidRaw(pidtype, 0, &pids[0]); }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override
+    yarp::dev::ReturnValue getPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override
     { return ret_not_ok; }
 
-    return_t getPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override
+    yarp::dev::ReturnValue getPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override
     { return ret_not_ok; }
 
-    return_t getPidExtraInfoRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::PidExtraInfo & info) override
+    yarp::dev::ReturnValue getPidExtraInfoRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::PidExtraInfo & info) override
     { return ret_not_ok; }
 
-    return_t getPidExtraInfosRaw(const yarp::dev::PidControlTypeEnum & pidtype, std::vector<yarp::dev::PidExtraInfo> & info) override
-    { return ret_not_ok; }
-#endif
-
-    return_t getPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * ref) override
+    yarp::dev::ReturnValue getPidExtraInfosRaw(const yarp::dev::PidControlTypeEnum & pidtype, std::vector<yarp::dev::PidExtraInfo> & info) override
     { return ret_not_ok; }
 
-    return_t getPidReferencesRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * refs) override
+    yarp::dev::ReturnValue getPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * ref) override
+    { return ret_not_ok; }
+
+    yarp::dev::ReturnValue getPidReferencesRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * refs) override
     { return getPidReferenceRaw(pidtype, 0, &refs[0]); }
 
-    return_t getPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * limit) override
+    yarp::dev::ReturnValue getPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * limit) override
     { return ret_not_ok; }
 
-    return_t getPidErrorLimitsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * limits) override
+    yarp::dev::ReturnValue getPidErrorLimitsRaw(const yarp::dev::PidControlTypeEnum & pidtype, double * limits) override
     { return getPidErrorLimitRaw(pidtype, 0, &limits[0]); }
 
-    return_t resetPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
+    yarp::dev::ReturnValue resetPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
     { return ret_not_ok; }
 
-    return_t disablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
+    yarp::dev::ReturnValue disablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
     { return ret_not_ok; }
 
-    return_t enablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
+    yarp::dev::ReturnValue enablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override
     { return ret_not_ok; }
 
-    return_t setPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override
+    yarp::dev::ReturnValue setPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override
     { return ret_not_ok; }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t setPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override
+    yarp::dev::ReturnValue setPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override
     { return ret_not_ok; }
 
-    return_t isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool & enabled) override
+    yarp::dev::ReturnValue isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool & enabled) override
     { return ret_not_ok; }
-#else
-    return_t isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool * enabled) override
-    { return ret_not_ok; }
-#endif
 
     // ------- IPositionControlRaw declarations. Implementation in IPositionControlRawImpl.cpp -------
 
     using yarp::dev::IPositionControlRaw::positionMoveRaw;
 
-    return_t positionMoveRaw(const double * refs) override
+    yarp::dev::ReturnValue positionMoveRaw(const double * refs) override
     { return positionMoveRaw(0, refs[0]); }
 
-    return_t positionMoveRaw(int n_joint, const int * joints, const double * refs) override
+    yarp::dev::ReturnValue positionMoveRaw(int n_joint, const int * joints, const double * refs) override
     { return positionMoveRaw(joints[0], refs[0]); }
 
     using yarp::dev::IPositionControlRaw::relativeMoveRaw;
 
-    return_t relativeMoveRaw(const double * deltas) override
+    yarp::dev::ReturnValue relativeMoveRaw(const double * deltas) override
     { return relativeMoveRaw(0, deltas[0]); }
 
-    return_t relativeMoveRaw(int n_joint, const int * joints, const double * deltas) override
+    yarp::dev::ReturnValue relativeMoveRaw(int n_joint, const int * joints, const double * deltas) override
     { return relativeMoveRaw(joints[0], deltas[0]); }
 
     using yarp::dev::IPositionControlRaw::checkMotionDoneRaw;
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t checkMotionDoneRaw(bool & flag) override
+    yarp::dev::ReturnValue checkMotionDoneRaw(bool & flag) override
     { return checkMotionDoneRaw(0, flag); }
 
-    return_t checkMotionDoneRaw(const std::vector<int> & joints, bool & flag) override
+    yarp::dev::ReturnValue checkMotionDoneRaw(const std::vector<int> & joints, bool & flag) override
     { return checkMotionDoneRaw(joints[0], flag); }
 
-    return_t setTrajSpeedsRaw(const double * spds) override
+    yarp::dev::ReturnValue setTrajSpeedsRaw(const double * spds) override
     { return setTrajSpeedRaw(0, spds[0]); }
 
-    return_t setTrajSpeedsRaw(int n_joint, const int * joints, const double * spds) override
+    yarp::dev::ReturnValue setTrajSpeedsRaw(int n_joint, const int * joints, const double * spds) override
     { return setTrajSpeedRaw(joints[0], spds[0]); }
 
     using yarp::dev::IPositionControlRaw::setTrajAccelerationRaw;
 
-    return_t setTrajAccelerationsRaw(const double * accs) override
+    yarp::dev::ReturnValue setTrajAccelerationsRaw(const double * accs) override
     { return setTrajAccelerationRaw(0, accs[0]); }
 
-    return_t setTrajAccelerationsRaw(int n_joint, const int * joints, const double * accs) override
+    yarp::dev::ReturnValue setTrajAccelerationsRaw(int n_joint, const int * joints, const double * accs) override
     { return setTrajAccelerationRaw(joints[0], accs[0]); }
 
-    return_t getTrajSpeedsRaw(double * spds) override
+    yarp::dev::ReturnValue getTrajSpeedsRaw(double * spds) override
     { return getTrajSpeedRaw(0, &spds[0]); }
 
-    return_t getTrajSpeedsRaw(int n_joint, const int * joints, double * spds) override
+    yarp::dev::ReturnValue getTrajSpeedsRaw(int n_joint, const int * joints, double * spds) override
     { return getTrajSpeedRaw(joints[0], &spds[0]); }
 
     using yarp::dev::IPositionControlRaw::getTrajAccelerationRaw;
 
-    return_t getTrajAccelerationsRaw(double * accs) override
+    yarp::dev::ReturnValue getTrajAccelerationsRaw(double * accs) override
     { return getTrajAccelerationRaw(0, &accs[0]); }
 
-    return_t getTrajAccelerationsRaw(int n_joint, const int * joints, double * accs) override
+    yarp::dev::ReturnValue getTrajAccelerationsRaw(int n_joint, const int * joints, double * accs) override
     { return getTrajAccelerationRaw(joints[0], &accs[0]); }
-#else
-    return_t checkMotionDoneRaw(bool * flag) override
-    { return checkMotionDoneRaw(0, flag); }
-
-    return_t checkMotionDoneRaw(int n_joint, const int * joints, bool * flag) override
-    { return checkMotionDoneRaw(joints[0], flag); }
-
-    return_t setRefSpeedsRaw(const double * spds) override
-    { return setRefSpeedRaw(0, spds[0]); }
-
-    return_t setRefSpeedsRaw(int n_joint, const int * joints, const double * spds) override
-    { return setRefSpeedRaw(joints[0], spds[0]); }
-
-    using yarp::dev::IPositionControlRaw::setRefAccelerationRaw;
-
-    return_t setRefAccelerationsRaw(const double * accs) override
-    { return setRefAccelerationRaw(0, accs[0]); }
-
-    return_t setRefAccelerationsRaw(int n_joint, const int * joints, const double * accs) override
-    { return setRefAccelerationRaw(joints[0], accs[0]); }
-
-    return_t getRefSpeedsRaw(double * spds) override
-    { return getRefSpeedRaw(0, &spds[0]); }
-
-    return_t getRefSpeedsRaw(int n_joint, const int * joints, double * spds) override
-    { return getRefSpeedRaw(joints[0], &spds[0]); }
-
-    using yarp::dev::IPositionControlRaw::getRefAccelerationRaw;
-
-    return_t getRefAccelerationsRaw(double * accs) override
-    { return getRefAccelerationRaw(0, &accs[0]); }
-
-    return_t getRefAccelerationsRaw(int n_joint, const int * joints, double * accs) override
-    { return getRefAccelerationRaw(joints[0], &accs[0]); }
-#endif
 
     using yarp::dev::IPositionControlRaw::stopRaw;
 
-    return_t stopRaw() override
+    yarp::dev::ReturnValue stopRaw() override
     { return stopRaw(0); }
 
-    return_t stopRaw(int n_joint, const int * joints) override
+    yarp::dev::ReturnValue stopRaw(int n_joint, const int * joints) override
     { return stopRaw(joints[0]); }
 
-    return_t getTargetPositionsRaw(double * refs) override
+    yarp::dev::ReturnValue getTargetPositionsRaw(double * refs) override
     { return getTargetPositionRaw(0, &refs[0]); }
 
-    return_t getTargetPositionsRaw(int n_joint, const int * joints, double * refs) override
+    yarp::dev::ReturnValue getTargetPositionsRaw(int n_joint, const int * joints, double * refs) override
     { return getTargetPositionRaw(joints[0], &refs[0]); }
 
     // ------- IPositionDirectRaw declarations. Implementation in IPositionDirectRawImpl.cpp -------
 
-    return_t setPositionsRaw(const double * refs) override
+    yarp::dev::ReturnValue setPositionsRaw(const double * refs) override
     { return setPositionRaw(0, refs[0]); }
 
-    return_t setPositionsRaw(int n_joint, const int * joints, const double * refs) override
+    yarp::dev::ReturnValue setPositionsRaw(int n_joint, const int * joints, const double * refs) override
     { return setPositionRaw(joints[0], refs[0]); }
 
-    return_t getRefPositionsRaw(double * refs) override
+    yarp::dev::ReturnValue getRefPositionsRaw(double * refs) override
     { return getRefPositionRaw(0, &refs[0]); }
 
-    return_t getRefPositionsRaw(int n_joint, const int * joints, double * refs) override
+    yarp::dev::ReturnValue getRefPositionsRaw(int n_joint, const int * joints, double * refs) override
     { return getRefPositionRaw(joints[0], &refs[0]); }
 
     // -------- ITorqueControlRaw declarations. Implementation in ITorqueControlRawImpl.cpp --------
 
-    return_t getRefTorqueRaw(int j, double * t) override;
+    yarp::dev::ReturnValue getRefTorqueRaw(int j, double * t) override;
 
-    return_t getRefTorquesRaw(double * t) override
+    yarp::dev::ReturnValue getRefTorquesRaw(double * t) override
     { return getRefTorqueRaw(0, &t[0]); }
 
-    return_t setRefTorqueRaw(int j, double t) override;
+    yarp::dev::ReturnValue setRefTorqueRaw(int j, double t) override;
 
-    return_t setRefTorquesRaw(int n_joint, const int * joints, const double * t) override
+    yarp::dev::ReturnValue setRefTorquesRaw(int n_joint, const int * joints, const double * t) override
     { return setRefTorqueRaw(joints[0], t[0]); }
 
-    return_t setRefTorquesRaw(const double * t) override
+    yarp::dev::ReturnValue setRefTorquesRaw(const double * t) override
     { return setRefTorqueRaw(0, t[0]); }
 
-    return_t getTorqueRaw(int j, double * t) override;
+    yarp::dev::ReturnValue getTorqueRaw(int j, double * t) override;
 
-    return_t getTorquesRaw(double * t) override
+    yarp::dev::ReturnValue getTorquesRaw(double * t) override
     { return getTorqueRaw(0, &t[0]); }
 
-    return_t getTorqueRangeRaw(int j, double * min, double * max) override;
+    yarp::dev::ReturnValue getTorqueRangeRaw(int j, double * min, double * max) override;
 
-    return_t getTorqueRangesRaw(double * min, double * max) override
+    yarp::dev::ReturnValue getTorqueRangesRaw(double * min, double * max) override
     { return getTorqueRangeRaw(0, &min[0], &max[0]); }
 
-    return_t getMotorTorqueParamsRaw(int j, yarp::dev::MotorTorqueParameters * params) override;
-    return_t setMotorTorqueParamsRaw(int j, const yarp::dev::MotorTorqueParameters params) override;
+    yarp::dev::ReturnValue getMotorTorqueParamsRaw(int j, yarp::dev::MotorTorqueParameters * params) override;
+    yarp::dev::ReturnValue setMotorTorqueParamsRaw(int j, const yarp::dev::MotorTorqueParameters params) override;
 
     //  --------- IVelocityControlRaw declarations. Implementation in IVelocityControlRawImpl.cpp ---------
 
     using yarp::dev::IVelocityControlRaw::velocityMoveRaw;
 
-    return_t velocityMoveRaw(const double * sp) override
+    yarp::dev::ReturnValue velocityMoveRaw(const double * sp) override
     { return velocityMoveRaw(0, sp[0]); }
 
-    return_t velocityMoveRaw(int n_joint, const int * joints, const double * spds) override
+    yarp::dev::ReturnValue velocityMoveRaw(int n_joint, const int * joints, const double * spds) override
     { return velocityMoveRaw(joints[0], spds[0]); }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getTargetVelocitiesRaw(double * vels) override
+    yarp::dev::ReturnValue getTargetVelocitiesRaw(double * vels) override
     { return getTargetVelocityRaw(0, &vels[0]); }
 
-    return_t getTargetVelocitiesRaw(int n_joint, const int * joints, double * vels) override
+    yarp::dev::ReturnValue getTargetVelocitiesRaw(int n_joint, const int * joints, double * vels) override
     { return getTargetVelocityRaw(joints[0], &vels[0]); }
-#else
-    return_t getRefVelocitiesRaw(double * vels) override
-    { return getRefVelocityRaw(0, &vels[0]); }
-
-    return_t getRefVelocitiesRaw(int n_joint, const int * joints, double * vels) override
-    { return getRefVelocityRaw(joints[0], &vels[0]); }
-#endif
 
 protected:
 
@@ -682,6 +569,8 @@ protected:
     const TechnosoftIpos_ParamsParser & params;
 
 private:
+
+    constexpr static auto ret_not_ok = yarp::dev::ReturnValue::return_code::return_value_error_not_implemented_by_device;
 
     //! Make sure stored variables actually make sense.
     static bool validateInitialState(const TechnosoftIpos_ParamsParser & params, const std::string & id);

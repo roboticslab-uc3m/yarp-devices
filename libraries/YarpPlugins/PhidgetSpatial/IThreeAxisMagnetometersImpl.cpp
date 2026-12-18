@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getNrOfThreeAxisMagnetometers(std::size_t & num) const
 {
     num = NUM_SENSORS;
@@ -24,7 +24,7 @@ yarp::dev::MAS_status PhidgetSpatial::getThreeAxisMagnetometerStatus(size_t sens
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisMagnetometerName(size_t sens_index, std::string & name) const
 #else
 bool PhidgetSpatial::getThreeAxisMagnetometerName(size_t sens_index, std::string & name) const
@@ -32,7 +32,7 @@ bool PhidgetSpatial::getThreeAxisMagnetometerName(size_t sens_index, std::string
 {
     CHECK_SENSOR(sens_index);
     name = "magnetometer";
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;
@@ -41,7 +41,7 @@ bool PhidgetSpatial::getThreeAxisMagnetometerName(size_t sens_index, std::string
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisMagnetometerFrameName(size_t sens_index, std::string & frameName) const
 #else
 bool PhidgetSpatial::getThreeAxisMagnetometerFrameName(size_t sens_index, std::string & frameName) const
@@ -52,7 +52,7 @@ bool PhidgetSpatial::getThreeAxisMagnetometerFrameName(size_t sens_index, std::s
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisMagnetometerMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
 #else
 bool PhidgetSpatial::getThreeAxisMagnetometerMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
@@ -72,7 +72,7 @@ bool PhidgetSpatial::getThreeAxisMagnetometerMeasure(size_t sens_index, yarp::si
         timestamp = this->timestamp;
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;

@@ -31,12 +31,6 @@ if(NOT SKIP_CanBusBroker)
                                         LogComponent.hpp
                                         LogComponent.cpp)
 
-    if(YARP_VERSION VERSION_GREATER_EQUAL 4.0)
-        target_sources(CanBusBroker PRIVATE motor/IJointBrakeImpl.cpp
-                                            motor/IVelocityDirectImpl.cpp)
-    endif()
-
-
     # control board interfaces
     target_sources(CanBusBroker PRIVATE motor/IAmplifierControlImpl.cpp
                                         motor/IAxisInfoImpl.cpp
@@ -47,6 +41,7 @@ if(NOT SKIP_CanBusBroker)
                                         motor/IEncodersImpl.cpp
                                         motor/IImpedanceControlImpl.cpp
                                         motor/IInteractionModeImpl.cpp
+                                        motor/IJointBrakeImpl.cpp
                                         motor/IJointFaultImpl.cpp
                                         motor/IMotorImpl.cpp
                                         motor/IMotorEncodersImpl.cpp
@@ -56,7 +51,8 @@ if(NOT SKIP_CanBusBroker)
                                         motor/IPWMControlImpl.cpp
                                         motor/IRemoteVariablesImpl.cpp
                                         motor/ITorqueControlImpl.cpp
-                                        motor/IVelocityControlImpl.cpp)
+                                        motor/IVelocityControlImpl.cpp
+                                        motor/IVelocityDirectImpl.cpp)
 
     # multiple analog sensors interfaces
     target_sources(CanBusBroker PRIVATE sensor/IThreeAxisGyroscopesImpl.cpp

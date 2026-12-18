@@ -48,7 +48,7 @@ if not yarp.Network.checkNetwork():
     raise SystemExit
 
 options = yarp.Property()
-options.put('device', 'remote_controlboard')
+options.put('device', 'controlBoard_nwc_yarp')
 options.put('local', '/exampleOnlineTrajectoryRemotePull')
 options.put('remote', args.robot + args.part)
 

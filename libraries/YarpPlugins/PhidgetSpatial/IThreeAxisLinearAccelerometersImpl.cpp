@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getNrOfThreeAxisLinearAccelerometers(std::size_t & num) const
 {
     num = NUM_SENSORS;
@@ -24,7 +24,7 @@ yarp::dev::MAS_status PhidgetSpatial::getThreeAxisLinearAccelerometerStatus(size
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisLinearAccelerometerName(size_t sens_index, std::string & name) const
 #else
 bool PhidgetSpatial::getThreeAxisLinearAccelerometerName(size_t sens_index, std::string & name) const
@@ -32,7 +32,7 @@ bool PhidgetSpatial::getThreeAxisLinearAccelerometerName(size_t sens_index, std:
 {
     CHECK_SENSOR(sens_index);
     name = "accelerometer";
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;
@@ -41,7 +41,7 @@ bool PhidgetSpatial::getThreeAxisLinearAccelerometerName(size_t sens_index, std:
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisLinearAccelerometerFrameName(size_t sens_index, std::string & frameName) const
 #else
 bool PhidgetSpatial::getThreeAxisLinearAccelerometerFrameName(size_t sens_index, std::string & frameName) const
@@ -52,7 +52,7 @@ bool PhidgetSpatial::getThreeAxisLinearAccelerometerFrameName(size_t sens_index,
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisLinearAccelerometerMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
 #else
 bool PhidgetSpatial::getThreeAxisLinearAccelerometerMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
@@ -72,7 +72,7 @@ bool PhidgetSpatial::getThreeAxisLinearAccelerometerMeasure(size_t sens_index, y
         timestamp = this->timestamp;
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;

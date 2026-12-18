@@ -6,8 +6,6 @@
 #include <mutex>
 #include <vector>
 
-#include <yarp/conf/version.h>
-
 #include <yarp/os/PeriodicThread.h>
 
 #include <yarp/dev/DeviceDriver.h>
@@ -21,11 +19,7 @@
 
 #include "EmulatedControlBoard_ParamsParser.h"
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 #define CHECK_JOINT(j) do { if ((j) < 0 || (j) >= m_axes) return yarp::dev::ReturnValue_error_input_out_of_bounds; } while (0)
-#else
-#define CHECK_JOINT(j) do { if ((j) < 0 || (j) >= m_axes) return false; } while (0)
-#endif
 
 /**
  * @ingroup YarpPlugins
@@ -48,131 +42,83 @@ class EmulatedControlBoard : public yarp::dev::DeviceDriver,
                              public EmulatedControlBoard_ParamsParser
 {
 public:
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    using return_t = yarp::dev::ReturnValue;
-#else
-    using return_t = bool;
-#endif
-
     // Set the thread period in the class constructor
     EmulatedControlBoard() : yarp::os::PeriodicThread(1.0) {} // In seconds
 
     // ------- IPositionControl declarations. Implementation in IPositionControlImpl.cpp -------
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAxes(std::size_t & ax) override;
-#else
-    return_t getAxes(int * ax) override;
-#endif
-    return_t positionMove(int j, double ref) override;
-    return_t positionMove(const double * refs) override;
-    return_t positionMove(int n_joint, const int * joints, const double * refs) override;
-    return_t relativeMove(int j, double delta) override;
-    return_t relativeMove(const double * deltas) override;
-    return_t relativeMove(int n_joint, const int * joints, const double * deltas) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t checkMotionDone(int j, bool & flag) override;
-    return_t checkMotionDone(bool & flag) override;
-    return_t checkMotionDone(const std::vector<int> & joints, bool & flag) override;
-    return_t setTrajSpeed(int j, double sp) override;
-    return_t setTrajSpeeds(const double * spds) override;
-    return_t setTrajSpeeds(int n_joint, const int * joints, const double * spds) override;
-    return_t getTrajSpeed(int j, double * ref) override;
-    return_t getTrajSpeeds(double * spds) override;
-    return_t getTrajSpeeds(int n_joint, const int * joints, double * spds) override;
-    return_t setTrajAcceleration(int j, double acc) override;
-    return_t setTrajAccelerations(const double * accs) override;
-    return_t setTrajAccelerations(int n_joint, const int * joints, const double * accs) override;
-    return_t getTrajAcceleration(int j, double * acc) override;
-    return_t getTrajAccelerations(double * accs) override;
-    return_t getTrajAccelerations(int n_joint, const int * joints, double * accs) override;
-#else
-    return_t checkMotionDone(int j, bool * flag) override;
-    return_t checkMotionDone(bool * flag) override;
-    return_t checkMotionDone(int n_joint, const int * joints, bool * flags) override;
-    return_t setRefSpeed(int j, double sp) override;
-    return_t setRefSpeeds(const double * spds) override;
-    return_t setRefSpeeds(int n_joint, const int * joints, const double * spds) override;
-    return_t getRefSpeed(int j, double * ref) override;
-    return_t getRefSpeeds(double * spds) override;
-    return_t getRefSpeeds(int n_joint, const int * joints, double * spds) override;
-    return_t setRefAcceleration(int j, double acc) override;
-    return_t setRefAccelerations(const double * accs) override;
-    return_t setRefAccelerations(int n_joint, const int * joints, const double * accs) override;
-    return_t getRefAcceleration(int j, double * acc) override;
-    return_t getRefAccelerations(double * accs) override;
-    return_t getRefAccelerations(int n_joint, const int * joints, double * accs) override;
-#endif
-    return_t stop(int j) override;
-    return_t stop() override;
-    return_t stop(int n_joint, const int * joints) override;
-    return_t getTargetPosition(int joint, double * ref) override;
-    return_t getTargetPositions(double * refs) override;
-    return_t getTargetPositions(int n_joint, const int * joints, double * refs) override;
+    yarp::dev::ReturnValue getAxes(std::size_t & ax) override;
+    yarp::dev::ReturnValue positionMove(int j, double ref) override;
+    yarp::dev::ReturnValue positionMove(const double * refs) override;
+    yarp::dev::ReturnValue positionMove(int n_joint, const int * joints, const double * refs) override;
+    yarp::dev::ReturnValue relativeMove(int j, double delta) override;
+    yarp::dev::ReturnValue relativeMove(const double * deltas) override;
+    yarp::dev::ReturnValue relativeMove(int n_joint, const int * joints, const double * deltas) override;
+    yarp::dev::ReturnValue checkMotionDone(int j, bool & flag) override;
+    yarp::dev::ReturnValue checkMotionDone(bool & flag) override;
+    yarp::dev::ReturnValue checkMotionDone(const std::vector<int> & joints, bool & flag) override;
+    yarp::dev::ReturnValue setTrajSpeed(int j, double sp) override;
+    yarp::dev::ReturnValue setTrajSpeeds(const double * spds) override;
+    yarp::dev::ReturnValue setTrajSpeeds(int n_joint, const int * joints, const double * spds) override;
+    yarp::dev::ReturnValue getTrajSpeed(int j, double * ref) override;
+    yarp::dev::ReturnValue getTrajSpeeds(double * spds) override;
+    yarp::dev::ReturnValue getTrajSpeeds(int n_joint, const int * joints, double * spds) override;
+    yarp::dev::ReturnValue setTrajAcceleration(int j, double acc) override;
+    yarp::dev::ReturnValue setTrajAccelerations(const double * accs) override;
+    yarp::dev::ReturnValue setTrajAccelerations(int n_joint, const int * joints, const double * accs) override;
+    yarp::dev::ReturnValue getTrajAcceleration(int j, double * acc) override;
+    yarp::dev::ReturnValue getTrajAccelerations(double * accs) override;
+    yarp::dev::ReturnValue getTrajAccelerations(int n_joint, const int * joints, double * accs) override;
+    yarp::dev::ReturnValue stop(int j) override;
+    yarp::dev::ReturnValue stop() override;
+    yarp::dev::ReturnValue stop(int n_joint, const int * joints) override;
+    yarp::dev::ReturnValue getTargetPosition(int joint, double * ref) override;
+    yarp::dev::ReturnValue getTargetPositions(double * refs) override;
+    yarp::dev::ReturnValue getTargetPositions(int n_joint, const int * joints, double * refs) override;
 
     // ------- IPositionDirect declarations. Implementation in IPositionDirectImpl.cpp -------
-    return_t setPosition(int j, double ref) override;
-    return_t setPositions(int n_joint, const int * joints, const double * refs) override;
-    return_t setPositions(const double * refs) override;
-    return_t getRefPosition(int joint, double * ref) override;
-    return_t getRefPositions(double * refs) override;
-    return_t getRefPositions(int n_joint, const int * joints, double * refs) override;
+    yarp::dev::ReturnValue setPosition(int j, double ref) override;
+    yarp::dev::ReturnValue setPositions(int n_joint, const int * joints, const double * refs) override;
+    yarp::dev::ReturnValue setPositions(const double * refs) override;
+    yarp::dev::ReturnValue getRefPosition(int joint, double * ref) override;
+    yarp::dev::ReturnValue getRefPositions(double * refs) override;
+    yarp::dev::ReturnValue getRefPositions(int n_joint, const int * joints, double * refs) override;
 
     // ---------- IEncodersTimed Declarations. Implementation in IEncoderImpl.cpp ----------
-    return_t resetEncoder(int j) override;
-    return_t resetEncoders() override;
-    return_t setEncoder(int j, double val) override;
-    return_t setEncoders(const double * vals) override;
-    return_t getEncoder(int j, double * v) override;
-    return_t getEncoders(double * encs) override;
-    return_t getEncodersTimed(double * encs, double * time) override;
-    return_t getEncoderTimed(int j, double * encs, double * time) override;
-    return_t getEncoderSpeed(int j, double * sp) override;
-    return_t getEncoderSpeeds(double * spds) override;
-    return_t getEncoderAcceleration(int j, double * spds) override;
-    return_t getEncoderAccelerations(double * accs) override;
+    yarp::dev::ReturnValue resetEncoder(int j) override;
+    yarp::dev::ReturnValue resetEncoders() override;
+    yarp::dev::ReturnValue setEncoder(int j, double val) override;
+    yarp::dev::ReturnValue setEncoders(const double * vals) override;
+    yarp::dev::ReturnValue getEncoder(int j, double * v) override;
+    yarp::dev::ReturnValue getEncoders(double * encs) override;
+    yarp::dev::ReturnValue getEncodersTimed(double * encs, double * time) override;
+    yarp::dev::ReturnValue getEncoderTimed(int j, double * encs, double * time) override;
+    yarp::dev::ReturnValue getEncoderSpeed(int j, double * sp) override;
+    yarp::dev::ReturnValue getEncoderSpeeds(double * spds) override;
+    yarp::dev::ReturnValue getEncoderAcceleration(int j, double * spds) override;
+    yarp::dev::ReturnValue getEncoderAccelerations(double * accs) override;
 
     // --------- IVelocityControl Declarations. Implementation in IVelocityControlImpl.cpp ---------
-    return_t velocityMove(int j, double sp) override;
-    return_t velocityMove(const double * sp) override;
-    return_t velocityMove(int n_joint, const int * joints, const double * spds) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getTargetVelocity(int joint, double * vel) override;
-    return_t getTargetVelocities(double * vels) override;
-    return_t getTargetVelocities(int n_joint, const int * joints, double * vels) override;
-#else
-    return_t getRefVelocity(int joint, double * vel) override;
-    return_t getRefVelocities(double * vels) override;
-    return_t getRefVelocities(int n_joint, const int * joints, double * vels) override;
-#endif
+    yarp::dev::ReturnValue velocityMove(int j, double sp) override;
+    yarp::dev::ReturnValue velocityMove(const double * sp) override;
+    yarp::dev::ReturnValue velocityMove(int n_joint, const int * joints, const double * spds) override;
+    yarp::dev::ReturnValue getTargetVelocity(int joint, double * vel) override;
+    yarp::dev::ReturnValue getTargetVelocities(double * vels) override;
+    yarp::dev::ReturnValue getTargetVelocities(int n_joint, const int * joints, double * vels) override;
 
     // --------- IControlLimits Declarations. Implementation in IControlLimitsImpl.cpp ---------
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t setPosLimits(int axis, double min, double max) override;
-    return_t getPosLimits(int axis, double * min, double * max) override;
-#else
-    return_t setLimits(int axis, double min, double max) override;
-    return_t getLimits(int axis, double * min, double * max) override;
-#endif
-    return_t setVelLimits(int axis, double min, double max) override;
-    return_t getVelLimits(int axis, double * min, double * max) override;
+    yarp::dev::ReturnValue setPosLimits(int axis, double min, double max) override;
+    yarp::dev::ReturnValue getPosLimits(int axis, double * min, double * max) override;
+    yarp::dev::ReturnValue setVelLimits(int axis, double min, double max) override;
+    yarp::dev::ReturnValue getVelLimits(int axis, double * min, double * max) override;
 
     // --------- IControlMode Declarations. Implementation in IControlModeImpl.cpp ---------
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAvailableControlModes(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
-    return_t getControlMode(int j, yarp::dev::ControlModeEnum & mode) override;
-    return_t getControlModes(std::vector<yarp::dev::ControlModeEnum> & modes) override;
-    return_t getControlModes(const std::vector<int> & joints, std::vector<yarp::dev::ControlModeEnum> & modes) override;
-    return_t setControlMode(int j, yarp::dev::SelectableControlModeEnum mode) override;
-    return_t setControlModes(const std::vector<int> & joints, const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override;
-    return_t setControlModes(const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override;
-#else
-    return_t getControlMode(int j, int * mode) override;
-    return_t getControlModes(int * modes) override;
-    return_t getControlModes(int n_joint, const int * joints, int * modes) override;
-    return_t setControlMode(int j, const int mode) override;
-    return_t setControlModes(int n_joint, const int * joints, int * modes) override;
-    return_t setControlModes(int * modes) override;
-#endif
+    yarp::dev::ReturnValue getAvailableControlModes(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
+    yarp::dev::ReturnValue getControlMode(int j, yarp::dev::ControlModeEnum & mode) override;
+    yarp::dev::ReturnValue getControlModes(std::vector<yarp::dev::ControlModeEnum> & modes) override;
+    yarp::dev::ReturnValue getControlModes(const std::vector<int> & joints, std::vector<yarp::dev::ControlModeEnum> & modes) override;
+    yarp::dev::ReturnValue setControlMode(int j, yarp::dev::SelectableControlModeEnum mode) override;
+    yarp::dev::ReturnValue setControlModes(const std::vector<int> & joints, const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override;
+    yarp::dev::ReturnValue setControlModes(const std::vector<yarp::dev::SelectableControlModeEnum> & modes) override;
 
     // -------- DeviceDriver declarations. Implementation in DeviceDriverImpl.cpp --------
     bool open(yarp::os::Searchable & config) override;

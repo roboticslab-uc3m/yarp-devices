@@ -91,7 +91,7 @@ int main(int argc, char * argv[])
         return 1;
     }
 
-    yarp::os::Property options {{"device", yarp::os::Value("remote_controlboard")},
+    yarp::os::Property options {{"device", yarp::os::Value("controlBoard_nwc_yarp")},
                                 {"local", yarp::os::Value("/exampleOfflineTrajectoryAsync")},
                                 {"remote", yarp::os::Value(remote)}};
 

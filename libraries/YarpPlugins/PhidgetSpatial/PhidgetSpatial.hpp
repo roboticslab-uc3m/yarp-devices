@@ -14,7 +14,7 @@
 
 constexpr auto NUM_SENSORS = 1;
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 #define CHECK_SENSOR(n) do { if ((n) < 0 || (n) > NUM_SENSORS - 1) return yarp::dev::ReturnValue_error_input_out_of_bounds; } while (0)
 #else
 #define CHECK_SENSOR(n) do { if ((n) < 0 || (n) > NUM_SENSORS - 1) return false; } while (0)
@@ -41,7 +41,7 @@ public:
     bool close() override;
 
     // --------- IThreeAxisLinearAccelerometers declarations. Implementation in IThreeAxisLinearAccelerometersImpl.cpp ---------
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getNrOfThreeAxisLinearAccelerometers(std::size_t & num) const override;
     yarp::dev::MAS_status getThreeAxisLinearAccelerometerStatus(std::size_t sens_index) const override;
     yarp::dev::ReturnValue getThreeAxisLinearAccelerometerName(std::size_t sens_index, std::string & name) const override;
@@ -56,7 +56,7 @@ public:
 #endif
 
     // --------- IThreeAxisGyroscopes declarations. Implementation in IThreeAxisGyroscopesImpl.cpp ---------
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getNrOfThreeAxisGyroscopes(std::size_t & num) const override;
     yarp::dev::MAS_status getThreeAxisGyroscopeStatus(std::size_t sens_index) const override;
     yarp::dev::ReturnValue getThreeAxisGyroscopeName(std::size_t sens_index, std::string & name) const override;
@@ -71,7 +71,7 @@ public:
 #endif
 
     // --------- IThreeAxisMagnetometers declarations. Implementation in IThreeAxisMagnetometersImpl.cpp ---------
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getNrOfThreeAxisMagnetometers(std::size_t & num) const override;
     yarp::dev::MAS_status getThreeAxisMagnetometerStatus(std::size_t sens_index) const override;
     yarp::dev::ReturnValue getThreeAxisMagnetometerName(std::size_t sens_index, std::string & name) const override;

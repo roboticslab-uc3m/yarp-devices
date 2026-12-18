@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getNrOfThreeAxisGyroscopes(std::size_t & num) const
 {
     num = NUM_SENSORS;
@@ -24,7 +24,7 @@ yarp::dev::MAS_status PhidgetSpatial::getThreeAxisGyroscopeStatus(size_t sens_in
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisGyroscopeName(size_t sens_index, std::string & name) const
 #else
 bool PhidgetSpatial::getThreeAxisGyroscopeName(size_t sens_index, std::string & name) const
@@ -32,7 +32,7 @@ bool PhidgetSpatial::getThreeAxisGyroscopeName(size_t sens_index, std::string & 
 {
     CHECK_SENSOR(sens_index);
     name = "gyroscope";
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;
@@ -41,7 +41,7 @@ bool PhidgetSpatial::getThreeAxisGyroscopeName(size_t sens_index, std::string & 
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisGyroscopeFrameName(size_t sens_index, std::string & frameName) const
 #else
 bool PhidgetSpatial::getThreeAxisGyroscopeFrameName(size_t sens_index, std::string & frameName) const
@@ -52,7 +52,7 @@ bool PhidgetSpatial::getThreeAxisGyroscopeFrameName(size_t sens_index, std::stri
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue PhidgetSpatial::getThreeAxisGyroscopeMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
 #else
 bool PhidgetSpatial::getThreeAxisGyroscopeMeasure(size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
@@ -72,7 +72,7 @@ bool PhidgetSpatial::getThreeAxisGyroscopeMeasure(size_t sens_index, yarp::sig::
         timestamp = this->timestamp;
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     return yarp::dev::ReturnValue_ok;
 #else
     return true;

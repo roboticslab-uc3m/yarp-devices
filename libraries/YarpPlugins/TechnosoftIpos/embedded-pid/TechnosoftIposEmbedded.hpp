@@ -32,54 +32,37 @@ public:
 
     //  --------- IControlModeRaw declarations. Implementation in IControlModeRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAvailableControlModesRaw(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
-    return_t getControlModeRaw(int j, yarp::dev::ControlModeEnum & mode) override;
-    return_t setControlModeRaw(int j, yarp::dev::SelectableControlModeEnum mode) override;
-#else
-    return_t getControlModeRaw(int j, int * mode) override;
-    return_t setControlModeRaw(int j, int mode) override;
-#endif
+    yarp::dev::ReturnValue getAvailableControlModesRaw(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
+    yarp::dev::ReturnValue getControlModeRaw(int j, yarp::dev::ControlModeEnum & mode) override;
+    yarp::dev::ReturnValue setControlModeRaw(int j, yarp::dev::SelectableControlModeEnum mode) override;
 
     // ------- IPositionControlRaw declarations. Implementation in IPositionControlRawImpl.cpp -------
 
-    return_t positionMoveRaw(int j, double ref) override;
-    return_t relativeMoveRaw(int j, double delta) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t checkMotionDoneRaw(int j, bool & flag) override;
-    return_t setTrajSpeedRaw(int j, double sp) override;
-    return_t setTrajAccelerationRaw(int j, double acc) override;
-    return_t getTrajSpeedRaw(int j, double * ref) override;
-    return_t getTrajAccelerationRaw(int j, double * acc) override;
-#else
-    return_t checkMotionDoneRaw(int j, bool * flag) override;
-    return_t setRefSpeedRaw(int j, double sp) override;
-    return_t setRefAccelerationRaw(int j, double acc) override;
-    return_t getRefSpeedRaw(int j, double * ref) override;
-    return_t getRefAccelerationRaw(int j, double * acc) override;
-#endif
-    return_t stopRaw(int j) override;
-    return_t getTargetPositionRaw(int joint, double * ref) override;
+    yarp::dev::ReturnValue positionMoveRaw(int j, double ref) override;
+    yarp::dev::ReturnValue relativeMoveRaw(int j, double delta) override;
+    yarp::dev::ReturnValue checkMotionDoneRaw(int j, bool & flag) override;
+    yarp::dev::ReturnValue setTrajSpeedRaw(int j, double sp) override;
+    yarp::dev::ReturnValue setTrajAccelerationRaw(int j, double acc) override;
+    yarp::dev::ReturnValue getTrajSpeedRaw(int j, double * ref) override;
+    yarp::dev::ReturnValue getTrajAccelerationRaw(int j, double * acc) override;
+    yarp::dev::ReturnValue stopRaw(int j) override;
+    yarp::dev::ReturnValue getTargetPositionRaw(int joint, double * ref) override;
 
     // ------- IPositionDirectRaw declarations. Implementation in IPositionDirectRawImpl.cpp -------
 
-    return_t setPositionRaw(int j, double ref) override;
-    return_t getRefPositionRaw(int joint, double * ref) override;
+    yarp::dev::ReturnValue setPositionRaw(int j, double ref) override;
+    yarp::dev::ReturnValue getRefPositionRaw(int joint, double * ref) override;
 
     // ------- IRemoteVariablesRaw declarations. Implementation in IRemoteVariablesRawImpl.cpp -------
 
-    return_t getRemoteVariableRaw(std::string key, yarp::os::Bottle & val) override;
-    return_t setRemoteVariableRaw(std::string key, const yarp::os::Bottle & val) override;
-    return_t getRemoteVariablesListRaw(yarp::os::Bottle * listOfKeys) override;
+    yarp::dev::ReturnValue getRemoteVariableRaw(std::string key, yarp::os::Bottle & val) override;
+    yarp::dev::ReturnValue setRemoteVariableRaw(std::string key, const yarp::os::Bottle & val) override;
+    yarp::dev::ReturnValue getRemoteVariablesListRaw(yarp::os::Bottle * listOfKeys) override;
 
     //  --------- IVelocityControlRaw declarations. Implementation in IVelocityControlRawImpl.cpp ---------
 
-    return_t velocityMoveRaw(int j, double sp) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getTargetVelocityRaw(int joint, double * vel) override;
-#else
-    return_t getRefVelocityRaw(int joint, double * vel) override;
-#endif
+    yarp::dev::ReturnValue velocityMoveRaw(int j, double sp) override;
+    yarp::dev::ReturnValue getTargetVelocityRaw(int joint, double * vel) override;
 
 private:
     void interpretModesOfOperation(std::int8_t modesOfOperation) override;

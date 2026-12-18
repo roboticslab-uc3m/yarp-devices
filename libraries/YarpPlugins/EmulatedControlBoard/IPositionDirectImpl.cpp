@@ -8,41 +8,25 @@
 
 // ------------------- IPositionDirect Related --------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::setPosition(int j, double ref)
-#else
-bool EmulatedControlBoard::setPosition(int j, double ref)
-#endif
 {
     CHECK_JOINT(j);
 
     if (controlMode != VOCAB_CM_POSITION_DIRECT)
     {
         yCError(ECB) << "will not setPosition() as not in positionDirectMode";
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_error_not_ready;
-#else
-        return false;
-#endif
     }
 
     targetExposed[j] = ref;
     encRaw[j] = ref * m_encRawExposeds[j];
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return yarp::dev::ReturnValue_ok;
-#else
-    return true;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::setPositions(const double * refs)
-#else
-bool EmulatedControlBoard::setPositions(const double * refs)
-#endif
 {
     bool ok = true;
 
@@ -51,20 +35,12 @@ bool EmulatedControlBoard::setPositions(const double * refs)
         ok &= setPosition(j, refs[j]);
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-    return ok;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::setPositions(int n_joint, const int * joints, const double * refs)
-#else
-bool EmulatedControlBoard::setPositions(int n_joint, const int * joints, const double * refs)
-#endif
 {
     bool ok = true;
 
@@ -73,49 +49,29 @@ bool EmulatedControlBoard::setPositions(int n_joint, const int * joints, const d
         ok &= setPosition(joints[i], refs[i]);
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-    return ok;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::getRefPosition(int joint, double * ref)
-#else
-bool EmulatedControlBoard::getRefPosition(int joint, double * ref)
-#endif
 {
     CHECK_JOINT(joint);
 
     if (controlMode != VOCAB_CM_POSITION_DIRECT)
     {
         yCError(ECB) << "will not getRefPosition() as not in positionDirectMode";
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_error_not_ready;
-#else
-        return false;
-#endif
     }
 
     *ref = targetExposed[joint];
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return yarp::dev::ReturnValue_ok;
-#else
-    return true;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::getRefPositions(double * refs)
-#else
-bool EmulatedControlBoard::getRefPositions(double * refs)
-#endif
 {
     bool ok = true;
 
@@ -124,20 +80,12 @@ bool EmulatedControlBoard::getRefPositions(double * refs)
         ok &= getRefPosition(j, &refs[j]);
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-    return ok;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue EmulatedControlBoard::getRefPositions(int n_joint, const int * joints, double * refs)
-#else
-bool EmulatedControlBoard::getRefPositions(int n_joint, const int * joints, double * refs)
-#endif
 {
     bool ok = true;
 
@@ -146,11 +94,7 @@ bool EmulatedControlBoard::getRefPositions(int n_joint, const int * joints, doub
         ok &= getRefPosition(joints[i], &refs[i]);
     }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     return ok ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-    return ok;
-#endif
 }
 
 // -----------------------------------------------------------------------------

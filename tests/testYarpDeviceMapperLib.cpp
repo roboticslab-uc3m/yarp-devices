@@ -41,7 +41,6 @@ namespace roboticslab::test
  */
 struct DummyPositionDirectRaw : public yarp::dev::IPositionDirectRaw
 {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     constexpr static auto ret_ok = yarp::dev::ReturnValue::return_code::return_value_ok;
     constexpr static auto ret_err = yarp::dev::ReturnValue::return_code::return_value_error_method_failed;
 
@@ -65,28 +64,6 @@ struct DummyPositionDirectRaw : public yarp::dev::IPositionDirectRaw
 
     yarp::dev::ReturnValue getRefPositionsRaw(int n_joint, const int * joints, double * refs) override
     { std::copy_n(joints, n_joint, refs); return ret_ok; }
-#else
-    bool getAxes(int * axes) override
-    { *axes = 1; return true; }
-
-    bool setPositionRaw(int j, double ref) override
-    { return ref >= 0.0 ? true : false; }
-
-    bool setPositionsRaw(int n_joint, const int * joints, const double * refs) override
-    { return false; }
-
-    bool setPositionsRaw(const double * refs) override
-    { return false; }
-
-    bool getRefPositionRaw(int joint, double * ref) override
-    { *ref = joint; return true; }
-
-    bool getRefPositionsRaw(double * refs) override
-    { int axes; bool ret; return ret = getAxes(&axes), std::iota(refs, refs + axes, 0.0), ret; };
-
-    bool getRefPositionsRaw(int n_joint, const int * joints, double * refs) override
-    { std::copy_n(joints, n_joint, refs); return true; }
-#endif
 };
 
 /**
@@ -99,7 +76,7 @@ struct DummyPositionDirectRaw : public yarp::dev::IPositionDirectRaw
  */
 struct DummySixAxisForceTorqueSensors : public yarp::dev::ISixAxisForceTorqueSensors
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getNrOfSixAxisForceTorqueSensors(std::size_t & num) const override
     { num = 1; return yarp::dev::ReturnValue_ok; }
 
@@ -147,13 +124,8 @@ struct JointDriver : public yarp::dev::DeviceDriver,
                      public DummyPositionDirectRaw
 {
     //! Retrieve the number of controlled axes.
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     yarp::dev::ReturnValue getAxes(std::size_t & axes) override
     { axes = N; return ret_ok; }
-#else
-    bool getAxes(int * axes) override
-    { *axes = N; return true; }
-#endif
 
     //! Generate a dummy name that identifies this device given the number of axes.
     static const std::string name()
@@ -175,7 +147,7 @@ struct SensorDriver : public yarp::dev::DeviceDriver,
                       public DummySixAxisForceTorqueSensors
 {
     //! Retrieve the number of connected sensors.
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     yarp::dev::ReturnValue getNrOfSixAxisForceTorqueSensors(std::size_t & num) const override
     { num = N; return yarp::dev::ReturnValue_ok; }
 #else
@@ -400,11 +372,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
     {
         // DeviceMapper::getMotorDevice
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         std::size_t axes1, axes2, axes3, axes4;
-#else
-        int axes1, axes2, axes3, axes4;
-#endif
         double ref0, ref1, ref2, ref3;
 
         // device 1 [0]
@@ -414,11 +382,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_NE(p0, nullptr);
         ASSERT_EQ(idx0, localIndex0);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         ASSERT_TRUE(p0->getAxes(axes1));
-#else
-        ASSERT_TRUE(p0->getAxes(&axes1));
-#endif
         ASSERT_EQ(axes1, 1);
 
         ASSERT_TRUE(p0->getRefPositionRaw(localIndex0, &ref0));
@@ -438,11 +402,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
 
         ASSERT_EQ(p1, p2);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         ASSERT_TRUE(p1->getAxes(axes2));
-#else
-        ASSERT_TRUE(p1->getAxes(&axes2));
-#endif
         ASSERT_EQ(axes2, 2);
 
         ASSERT_TRUE(p1->getRefPositionRaw(localIndex0, &ref0));
@@ -470,11 +430,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_EQ(p3, p4);
         ASSERT_EQ(p3, p5);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         ASSERT_TRUE(p3->getAxes(axes3));
-#else
-        ASSERT_TRUE(p3->getAxes(&axes3));
-#endif
         ASSERT_EQ(axes3, 3);
 
         ASSERT_TRUE(p3->getRefPositionRaw(localIndex0, &ref0));
@@ -510,11 +466,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_EQ(p6, p8);
         ASSERT_EQ(p6, p9);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         ASSERT_TRUE(p6->getAxes(axes4));
-#else
-        ASSERT_TRUE(p6->getAxes(&axes4));
-#endif
         ASSERT_EQ(axes4, 4);
 
         ASSERT_TRUE(p6->getRefPositionRaw(localIndex0, &ref0));
@@ -618,7 +570,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_EQ(p0, p2);
         ASSERT_EQ(p0, p3);
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_TRUE(p0->getNrOfSixAxisForceTorqueSensors(sensors1));
 #else
         sensors1 = p0->getNrOfSixAxisForceTorqueSensors();
@@ -649,7 +601,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_EQ(p4, p5);
         ASSERT_EQ(p4, p6);
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_TRUE(p4->getNrOfSixAxisForceTorqueSensors(sensors2));
 #else
         sensors2 = p4->getNrOfSixAxisForceTorqueSensors();
@@ -674,7 +626,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
 
         ASSERT_EQ(p7, p8);
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_TRUE(p7->getNrOfSixAxisForceTorqueSensors(sensors3));
 #else
         sensors3 = p7->getNrOfSixAxisForceTorqueSensors();
@@ -692,7 +644,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         ASSERT_NE(p9, nullptr);
         ASSERT_EQ(idx9, localIndex0);
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_TRUE(p9->getNrOfSixAxisForceTorqueSensors(sensors4));
 #else
         sensors4 = p9->getNrOfSixAxisForceTorqueSensors();
@@ -705,7 +657,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
 
         // DeviceMapper::getConnectedSensors
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_TRUE(mapper.getConnectedSensors<yarp::dev::ISixAxisForceTorqueSensors>(sensorsTotal));
         ASSERT_EQ(sensorsTotal, sensors1 + sensors2 + sensors3 + sensors4);
         ASSERT_FALSE(mapper.getConnectedSensors<yarp::dev::IThreeAxisGyroscopes>(sensorsTotal));
@@ -756,7 +708,7 @@ TEST_F(YarpDeviceMapperTest, DeviceMapper)
         mapper.clear();
         ASSERT_EQ(mapper.getDevices().size(), 0);
         ASSERT_EQ(mapper.getControlledAxes(), 0);
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
         ASSERT_FALSE(mapper.getConnectedSensors<yarp::dev::ISixAxisForceTorqueSensors>(sensorsTotal));
 #else
         ASSERT_EQ(mapper.getConnectedSensors<yarp::dev::ISixAxisForceTorqueSensors>(), 0);

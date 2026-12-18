@@ -11,7 +11,6 @@ using namespace roboticslab;
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposExternal::getAvailableControlModesRaw(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail)
 {
     CHECK_JOINT(j);
@@ -28,33 +27,19 @@ yarp::dev::ReturnValue TechnosoftIposExternal::getAvailableControlModesRaw(int j
 
     return yarp::dev::ReturnValue_ok;
 }
-#endif
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposExternal::getControlModeRaw(int j, yarp::dev::ControlModeEnum & mode)
-#else
-bool TechnosoftIposExternal::getControlModeRaw(int j, int * mode)
-#endif
 {
     CHECK_JOINT(j);
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     mode = static_cast<yarp::dev::ControlModeEnum>(actualControlMode.load());
     return yarp::dev::ReturnValue_ok;
-#else
-    *mode = actualControlMode;
-    return true;
-#endif
 }
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
 yarp::dev::ReturnValue TechnosoftIposExternal::setControlModeRaw(int j, yarp::dev::SelectableControlModeEnum mode)
-#else
-bool TechnosoftIposExternal::setControlModeRaw(int j, int mode)
-#endif
 {
     CHECK_JOINT(j);
 
@@ -63,11 +48,7 @@ bool TechnosoftIposExternal::setControlModeRaw(int j, int mode)
 
     if (modeVocab == actualControlMode)
     {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_ok;
-#else
-        return true;
-#endif
     }
 
     switch (modeVocab)
@@ -98,30 +79,18 @@ bool TechnosoftIposExternal::setControlModeRaw(int j, int mode)
         if (actualControlMode == VOCAB_CM_HW_FAULT && !can->driveStatus()->requestTransition(DriveTransition::FAULT_RESET))
         {
             yCIError(IPOS, id()) << "Unable to reset fault status";
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             return yarp::dev::ReturnValue_error_method_failed;
-#else
-            return false;
-#endif
         }
         // no break
     case VOCAB_CM_IDLE:
         return can->driveStatus()->requestState(DriveState::SWITCHED_ON)
             && can->sdo()->download<std::int8_t>("Modes of Operation", 0, 0x6060) // reset drive mode
             && can->driveStatus()->controlword(can->driveStatus()->controlword().reset(4)) // disable ext. ref. torque mode
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-            ;
-#endif
     default:
         yCIError(IPOS, id()) << "Unsupported, unknown or read-only mode:" << yarp::os::Vocab32::decode(modeVocab);
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_error_input_out_of_bounds;
-#else
-        return false;
-#endif
     }
 
     switch (actualControlMode)
@@ -132,11 +101,7 @@ bool TechnosoftIposExternal::setControlModeRaw(int j, int mode)
     case VOCAB_CM_TORQUE:
     case VOCAB_CM_CURRENT:
         actualControlMode = modeVocab;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return yarp::dev::ReturnValue_ok;
-#else
-        return true;
-#endif
     default:
         PdoConfiguration rpdo3conf;
         rpdo3conf.setTransmissionType(PdoTransmissionType::SYNCHRONOUS_CYCLIC);
@@ -164,11 +129,7 @@ bool TechnosoftIposExternal::setControlModeRaw(int j, int mode)
             }
         }
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         return ret ? yarp::dev::ReturnValue_ok : yarp::dev::ReturnValue_error_method_failed;
-#else
-        return ret;
-#endif
     }
 }
 

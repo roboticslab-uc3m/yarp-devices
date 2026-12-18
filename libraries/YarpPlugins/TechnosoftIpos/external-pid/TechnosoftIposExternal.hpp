@@ -33,101 +33,72 @@ public:
 
     //  --------- IControlModeRaw declarations. Implementation in IControlModeRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAvailableControlModesRaw(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
-    return_t getControlModeRaw(int j, yarp::dev::ControlModeEnum & mode) override;
-    return_t setControlModeRaw(int j, yarp::dev::SelectableControlModeEnum mode) override;
-#else
-    return_t getControlModeRaw(int j, int * mode) override;
-    return_t setControlModeRaw(int j, int mode) override;
-#endif
+    yarp::dev::ReturnValue getAvailableControlModesRaw(int j, std::vector<yarp::dev::SelectableControlModeEnum> & avail) override;
+    yarp::dev::ReturnValue getControlModeRaw(int j, yarp::dev::ControlModeEnum & mode) override;
+    yarp::dev::ReturnValue setControlModeRaw(int j, yarp::dev::SelectableControlModeEnum mode) override;
 
     //  ---------- IImpedanceControlRaw declarations. Implementation in IImpedanceControlRawImpl.cpp ----------
 
-    return_t getImpedanceRaw(int j, double * stiffness, double * damping) override;
-    return_t setImpedanceRaw(int j, double stiffness, double damping) override;
-    return_t setImpedanceOffsetRaw(int j, double offset) override;
-    return_t getImpedanceOffsetRaw(int j, double * offset) override;
-    return_t getCurrentImpedanceLimitRaw(int j, double * min_stiff, double * max_stiff, double * min_damp, double * max_damp) override;
+    yarp::dev::ReturnValue getImpedanceRaw(int j, double * stiffness, double * damping) override;
+    yarp::dev::ReturnValue setImpedanceRaw(int j, double stiffness, double damping) override;
+    yarp::dev::ReturnValue setImpedanceOffsetRaw(int j, double offset) override;
+    yarp::dev::ReturnValue getImpedanceOffsetRaw(int j, double * offset) override;
+    yarp::dev::ReturnValue getCurrentImpedanceLimitRaw(int j, double * min_stiff, double * max_stiff, double * min_damp, double * max_damp) override;
 
     //  ---------- IInteractionModeRaw declarations. Implementation in IInteractionModeRawImpl.cpp ----------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum & mode) override;
-#else
-    return_t getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum * mode) override;
-#endif
-    return_t setInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum mode) override;
+    yarp::dev::ReturnValue getInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum & mode) override;
+    yarp::dev::ReturnValue setInteractionModeRaw(int axis, yarp::dev::InteractionModeEnum mode) override;
 
     //  --------- IPidControlRaw declarations. Implementation in IPidControlRawImpl.cpp ---------
 
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getAvailablePidsRaw(int j, std::vector<yarp::dev::PidControlTypeEnum> & avail) override;
-#endif
-    return_t setPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, const yarp::dev::Pid & pid) override;
-    return_t setPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double ref) override;
-    return_t setPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double limit) override;
-    return_t getPidErrorRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * err) override;
-    return_t getPidOutputRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * out) override;
-    return_t getPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::Pid * pid) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override;
-    return_t getPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override;
-    return_t getPidExtraInfoRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::PidExtraInfo & info) override;
-    return_t getPidExtraInfosRaw(const yarp::dev::PidControlTypeEnum & pidtype, std::vector<yarp::dev::PidExtraInfo> & info) override;
-#endif
-    return_t getPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * ref) override;
-    return_t getPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * limit) override;
-    return_t resetPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
-    return_t disablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
-    return_t enablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
-    return_t setPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t setPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override;
-    return_t isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool & enabled) override;
-#else
-    return_t isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool * enabled) override;
-#endif
+    yarp::dev::ReturnValue getAvailablePidsRaw(int j, std::vector<yarp::dev::PidControlTypeEnum> & avail) override;
+    yarp::dev::ReturnValue setPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, const yarp::dev::Pid & pid) override;
+    yarp::dev::ReturnValue setPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double ref) override;
+    yarp::dev::ReturnValue setPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double limit) override;
+    yarp::dev::ReturnValue getPidErrorRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * err) override;
+    yarp::dev::ReturnValue getPidOutputRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * out) override;
+    yarp::dev::ReturnValue getPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::Pid * pid) override;
+    yarp::dev::ReturnValue getPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override;
+    yarp::dev::ReturnValue getPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double & v) override;
+    yarp::dev::ReturnValue getPidExtraInfoRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, yarp::dev::PidExtraInfo & info) override;
+    yarp::dev::ReturnValue getPidExtraInfosRaw(const yarp::dev::PidControlTypeEnum & pidtype, std::vector<yarp::dev::PidExtraInfo> & info) override;
+    yarp::dev::ReturnValue getPidReferenceRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * ref) override;
+    yarp::dev::ReturnValue getPidErrorLimitRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double * limit) override;
+    yarp::dev::ReturnValue resetPidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
+    yarp::dev::ReturnValue disablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
+    yarp::dev::ReturnValue enablePidRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j) override;
+    yarp::dev::ReturnValue setPidOffsetRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override;
+    yarp::dev::ReturnValue setPidFeedforwardRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, double v) override;
+    yarp::dev::ReturnValue isPidEnabledRaw(const yarp::dev::PidControlTypeEnum & pidtype, int j, bool & enabled) override;
 
     // ------- IPositionControlRaw declarations. Implementation in IPositionControlRawImpl.cpp -------
 
-    return_t positionMoveRaw(int j, double ref) override;
-    return_t relativeMoveRaw(int j, double delta) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t checkMotionDoneRaw(int j, bool & flag) override;
-    return_t setTrajSpeedRaw(int j, double sp) override;
-    return_t setTrajAccelerationRaw(int j, double acc) override;
-    return_t getTrajSpeedRaw(int j, double * ref) override;
-    return_t getTrajAccelerationRaw(int j, double * acc) override;
-#else
-    return_t checkMotionDoneRaw(int j, bool * flag) override;
-    return_t setRefSpeedRaw(int j, double sp) override;
-    return_t setRefAccelerationRaw(int j, double acc) override;
-    return_t getRefSpeedRaw(int j, double * ref) override;
-    return_t getRefAccelerationRaw(int j, double * acc) override;
-#endif
-    return_t stopRaw(int j) override;
-    return_t getTargetPositionRaw(int joint, double * ref) override;
+    yarp::dev::ReturnValue positionMoveRaw(int j, double ref) override;
+    yarp::dev::ReturnValue relativeMoveRaw(int j, double delta) override;
+    yarp::dev::ReturnValue checkMotionDoneRaw(int j, bool & flag) override;
+    yarp::dev::ReturnValue setTrajSpeedRaw(int j, double sp) override;
+    yarp::dev::ReturnValue setTrajAccelerationRaw(int j, double acc) override;
+    yarp::dev::ReturnValue getTrajSpeedRaw(int j, double * ref) override;
+    yarp::dev::ReturnValue getTrajAccelerationRaw(int j, double * acc) override;
+    yarp::dev::ReturnValue stopRaw(int j) override;
+    yarp::dev::ReturnValue getTargetPositionRaw(int joint, double * ref) override;
 
     // ------- IPositionDirectRaw declarations. Implementation in IPositionDirectRawImpl.cpp -------
 
-    return_t setPositionRaw(int j, double ref) override;
-    return_t getRefPositionRaw(int joint, double * ref) override;
+    yarp::dev::ReturnValue setPositionRaw(int j, double ref) override;
+    yarp::dev::ReturnValue getRefPositionRaw(int joint, double * ref) override;
 
     // ------- IRemoteVariablesRaw declarations. Implementation in IRemoteVariablesRawImpl.cpp -------
 
-    return_t getRemoteVariableRaw(std::string key, yarp::os::Bottle & val) override;
-    return_t setRemoteVariableRaw(std::string key, const yarp::os::Bottle & val) override;
-    return_t getRemoteVariablesListRaw(yarp::os::Bottle * listOfKeys) override;
+    yarp::dev::ReturnValue getRemoteVariableRaw(std::string key, yarp::os::Bottle & val) override;
+    yarp::dev::ReturnValue setRemoteVariableRaw(std::string key, const yarp::os::Bottle & val) override;
+    yarp::dev::ReturnValue getRemoteVariablesListRaw(yarp::os::Bottle * listOfKeys) override;
 
     //  --------- IVelocityControlRaw declarations. Implementation in IVelocityControlRawImpl.cpp ---------
 
-    return_t velocityMoveRaw(int j, double sp) override;
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
-    return_t getTargetVelocityRaw(int joint, double * vel) override;
-#else
-    return_t getRefVelocityRaw(int joint, double * vel) override;
-#endif
+    yarp::dev::ReturnValue velocityMoveRaw(int j, double sp) override;
+    yarp::dev::ReturnValue getTargetVelocityRaw(int joint, double * vel) override;
 
 private:
     void interpretModesOfOperation(std::int8_t modesOfOperation) override;

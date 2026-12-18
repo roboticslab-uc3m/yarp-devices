@@ -33,19 +33,11 @@ namespace
         }
         else if (auto handle = rd->getHandle<IEncodersRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
         else if (auto handle = rd->getHandle<IImpedanceControlRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
         else if (auto handle = rd->getHandle<IMotorRaw>(); handle != nullptr)
         {
@@ -57,19 +49,11 @@ namespace
         }
         else if (auto handle = rd->getHandle<IPositionControlRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
         else if (auto handle = rd->getHandle<IPositionDirectRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
         else if (auto handle = rd->getHandle<IPWMControlRaw>(); handle != nullptr)
         {
@@ -77,26 +61,16 @@ namespace
         }
         else if (auto handle = rd->getHandle<ITorqueControlRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
         else if (auto handle = rd->getHandle<IVelocityControlRaw>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
-#else
-            *ret = handle->getAxes(axes);
-#endif
         }
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
         else if (auto handle = rd->getHandle<IVelocityDirectRaw>(); handle != nullptr)
         {
             *ret = handle->getAxes(ax) && (*axes = static_cast<int>(ax), true);
         }
-#endif
         else
         {
             return false;
@@ -106,15 +80,15 @@ namespace
     }
 
     template<typename T>
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
-    bool _queryHelper(const RawDevice * rd, const std::function<void(std::size_t, std::type_index)> & cb, yarp::dev::ReturnValue (T::*fn)(std::size_t &) const)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
+    bool queryHelper(const RawDevice * rd, const std::function<void(std::size_t, std::type_index)> & cb, yarp::dev::ReturnValue (T::*fn)(std::size_t &) const)
 #else
-    bool _queryHelper(const RawDevice * rd, const std::function<void(std::size_t, std::type_index)> & cb, std::size_t (T::*fn)() const)
+    bool queryHelper(const RawDevice * rd, const std::function<void(std::size_t, std::type_index)> & cb, std::size_t (T::*fn)() const)
 #endif
     {
         if (auto handle = rd->getHandle<T>(); handle != nullptr)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
             if (std::size_t count = 0; std::invoke(fn, handle, count) && count != 0)
 #else
             if (std::size_t count = std::invoke(fn, handle); count != 0)
@@ -132,16 +106,16 @@ namespace
     {
         bool connected = false;
 
-        connected |= _queryHelper(rd, cb, &IThreeAxisGyroscopes::getNrOfThreeAxisGyroscopes);
-        connected |= _queryHelper(rd, cb, &IThreeAxisLinearAccelerometers::getNrOfThreeAxisLinearAccelerometers);
-        connected |= _queryHelper(rd, cb, &IThreeAxisMagnetometers::getNrOfThreeAxisMagnetometers);
-        connected |= _queryHelper(rd, cb, &IOrientationSensors::getNrOfOrientationSensors);
-        connected |= _queryHelper(rd, cb, &ITemperatureSensors::getNrOfTemperatureSensors);
-        connected |= _queryHelper(rd, cb, &ISixAxisForceTorqueSensors::getNrOfSixAxisForceTorqueSensors);
-        connected |= _queryHelper(rd, cb, &IContactLoadCellArrays::getNrOfContactLoadCellArrays);
-        connected |= _queryHelper(rd, cb, &IEncoderArrays::getNrOfEncoderArrays);
-        connected |= _queryHelper(rd, cb, &ISkinPatches::getNrOfSkinPatches);
-        connected |= _queryHelper(rd, cb, &IPositionSensors::getNrOfPositionSensors);
+        connected |= queryHelper(rd, cb, &IThreeAxisGyroscopes::getNrOfThreeAxisGyroscopes);
+        connected |= queryHelper(rd, cb, &IThreeAxisLinearAccelerometers::getNrOfThreeAxisLinearAccelerometers);
+        connected |= queryHelper(rd, cb, &IThreeAxisMagnetometers::getNrOfThreeAxisMagnetometers);
+        connected |= queryHelper(rd, cb, &IOrientationSensors::getNrOfOrientationSensors);
+        connected |= queryHelper(rd, cb, &ITemperatureSensors::getNrOfTemperatureSensors);
+        connected |= queryHelper(rd, cb, &ISixAxisForceTorqueSensors::getNrOfSixAxisForceTorqueSensors);
+        connected |= queryHelper(rd, cb, &IContactLoadCellArrays::getNrOfContactLoadCellArrays);
+        connected |= queryHelper(rd, cb, &IEncoderArrays::getNrOfEncoderArrays);
+        connected |= queryHelper(rd, cb, &ISkinPatches::getNrOfSkinPatches);
+        connected |= queryHelper(rd, cb, &IPositionSensors::getNrOfPositionSensors);
 
         return connected;
     }

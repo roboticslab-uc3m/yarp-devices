@@ -2,7 +2,7 @@
 
 #include "CanBusBroker.hpp"
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 #define CHECK_SENSOR(idx, out) do { std::size_t n; auto ret = getNrOfTemperatureSensors(n); if (!ret || (idx) < 0 || (idx) > n - 1) return out; } while (0)
 #else
 #define CHECK_SENSOR(idx, ret) do { int n = getNrOfTemperatureSensors(); if ((idx) < 0 || (idx) > n - 1) return ret; } while (0)
@@ -13,7 +13,7 @@ using sensor_t = yarp::dev::ITemperatureSensors;
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue CanBusBroker::getNrOfTemperatureSensors(std::size_t & num) const
 {
     return deviceMapper.getConnectedSensors<yarp::dev::ITemperatureSensors>(num);
@@ -35,13 +35,13 @@ yarp::dev::MAS_status CanBusBroker::getTemperatureSensorStatus(std::size_t sens_
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue CanBusBroker::getTemperatureSensorName(std::size_t sens_index, std::string & name) const
 #else
 bool CanBusBroker::getTemperatureSensorName(std::size_t sens_index, std::string & name) const
 #endif
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     CHECK_SENSOR(sens_index, yarp::dev::ReturnValue_error_input_out_of_bounds);
 #else
     CHECK_SENSOR(sens_index, false);
@@ -51,13 +51,13 @@ bool CanBusBroker::getTemperatureSensorName(std::size_t sens_index, std::string 
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue CanBusBroker::getTemperatureSensorFrameName(std::size_t sens_index, std::string & frameName) const
 #else
 bool CanBusBroker::getTemperatureSensorFrameName(std::size_t sens_index, std::string & frameName) const
 #endif
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     CHECK_SENSOR(sens_index, yarp::dev::ReturnValue_error_input_out_of_bounds);
 #else
     CHECK_SENSOR(sens_index, false);
@@ -67,13 +67,13 @@ bool CanBusBroker::getTemperatureSensorFrameName(std::size_t sens_index, std::st
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue CanBusBroker::getTemperatureSensorMeasure(std::size_t sens_index, double & out, double & timestamp) const
 #else
 bool CanBusBroker::getTemperatureSensorMeasure(std::size_t sens_index, double & out, double & timestamp) const
 #endif
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     CHECK_SENSOR(sens_index, yarp::dev::ReturnValue_error_input_out_of_bounds);
 #else
     CHECK_SENSOR(sens_index, false);
@@ -83,13 +83,13 @@ bool CanBusBroker::getTemperatureSensorMeasure(std::size_t sens_index, double & 
 
 // -----------------------------------------------------------------------------
 
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
 yarp::dev::ReturnValue CanBusBroker::getTemperatureSensorMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
 #else
 bool CanBusBroker::getTemperatureSensorMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const
 #endif
 {
-#if YARP_VERSION_COMPARE(>=, 4, 1, 0) || defined(YARP_NEXT)
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
     CHECK_SENSOR(sens_index, yarp::dev::ReturnValue_error_input_out_of_bounds);
 #else
     CHECK_SENSOR(sens_index, false);

@@ -6,8 +6,6 @@
 #include <string>
 #include <vector>
 
-#include <yarp/conf/version.h>
-
 #include <yarp/os/Network.h>
 #include <yarp/os/Property.h>
 #include <yarp/os/ResourceFinder.h>
@@ -41,7 +39,7 @@ int ExampleRemoteControlBoard::run(int argc, char ** argv)
 
     //-- Configure device
     yarp::os::Property options; //create an instance of Property, a nice YARP class for storing name-value (key-value) pairs
-    options.put("device", "remote_controlboard"); //we add a name-value pair that indicates the YARP device
+    options.put("device", "controlBoard_nwc_yarp"); //we add a name-value pair that indicates the YARP device
     options.put("remote", robot); //we add info on to whom we will connect
     options.put("local", "/local"); //we add info on how we will call ourselves on the YARP network
     dd.open(options); //Configure the YARP multi-use driver with the given options
@@ -181,11 +179,7 @@ int ExampleRemoteControlBoard::run(int argc, char ** argv)
 
         while (!done)
         {
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
             pos->checkMotionDone(done);
-#else
-            pos->checkMotionDone(&done);
-#endif
             std::printf(".");
             std::fflush(stdout);
             yarp::os::Time::delay(0.1);

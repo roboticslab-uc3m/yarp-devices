@@ -34,8 +34,6 @@
 
 #include <iostream>
 
-#include <yarp/conf/version.h>
-
 #include <yarp/os/LogStream.h>
 #include <yarp/os/Network.h>
 #include <yarp/os/Property.h>
@@ -94,7 +92,7 @@ int main(int argc, char * argv[])
         return 1;
     }
 
-    yarp::os::Property options {{"device", yarp::os::Value("remote_controlboard")},
+    yarp::os::Property options {{"device", yarp::os::Value("controlBoard_nwc_yarp")},
                                 {"local", yarp::os::Value("/exampleOfflineTrajectorySync")},
                                 {"remote", yarp::os::Value(remote)},
                                 {"writeStrict", yarp::os::Value("on")}};
@@ -180,11 +178,7 @@ int main(int argc, char * argv[])
         std::cout << "." << std::flush;
         yarp::os::SystemClock::delaySystem(0.1);
     }
-#if YARP_VERSION_COMPARE(>=, 4, 0, 0)
     while (pos->checkMotionDone(motionDone) && !motionDone);
-#else
-    while (pos->checkMotionDone(&motionDone) && !motionDone);
-#endif
 
     std::cout << " end" << std::endl;
 
