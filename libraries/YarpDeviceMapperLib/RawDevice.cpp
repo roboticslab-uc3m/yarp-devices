@@ -34,16 +34,18 @@ struct RawDevice::Private
     yarp::dev::IVelocityDirectRaw * iVelocityDirectRaw;
 
     // multiple analog sensors interfaces
+    yarp::dev::IContactLoadCellArrays * iContactLoadCellArrays;
+    yarp::dev::IEncoderArrays * iEncoderArrays;
+    yarp::dev::ILinearVelocitySensors * iLinearVelocitySensors;
+    yarp::dev::IOrientationSensors * iOrientationSensors;
+    yarp::dev::IPositionSensors * iPositionSensors;
+    yarp::dev::ISixAxisForceTorqueSensors * iSixAxisForceTorqueSensors;
+    yarp::dev::ISkinPatches * iSkinPatches;
+    yarp::dev::ITemperatureSensors * iTemperatureSensors;
+    yarp::dev::IThreeAxisAngularAccelerometers * iThreeAxisAngularAccelerometers;
     yarp::dev::IThreeAxisGyroscopes * iThreeAxisGyroscopes;
     yarp::dev::IThreeAxisLinearAccelerometers * iThreeAxisLinearAccelerometers;
     yarp::dev::IThreeAxisMagnetometers * iThreeAxisMagnetometers;
-    yarp::dev::IOrientationSensors * iOrientationSensors;
-    yarp::dev::ITemperatureSensors * iTemperatureSensors;
-    yarp::dev::ISixAxisForceTorqueSensors * iSixAxisForceTorqueSensors;
-    yarp::dev::IContactLoadCellArrays * iContactLoadCellArrays;
-    yarp::dev::IEncoderArrays * iEncoderArrays;
-    yarp::dev::ISkinPatches * iSkinPatches;
-    yarp::dev::IPositionSensors * iPositionSensors;
 };
 
 RawDevice::RawDevice(yarp::dev::PolyDriver * _driver)
@@ -78,16 +80,18 @@ RawDevice::RawDevice(yarp::dev::PolyDriver * _driver)
         valid |= impl->view(priv->iVelocityDirectRaw);
 
         // multiple analog sensors interfaces
+        valid |= impl->view(priv->iContactLoadCellArrays);
+        valid |= impl->view(priv->iEncoderArrays);
+        valid |= impl->view(priv->iLinearVelocitySensors);
+        valid |= impl->view(priv->iOrientationSensors);
+        valid |= impl->view(priv->iPositionSensors);
+        valid |= impl->view(priv->iSixAxisForceTorqueSensors);
+        valid |= impl->view(priv->iSkinPatches);
+        valid |= impl->view(priv->iTemperatureSensors);
+        valid |= impl->view(priv->iThreeAxisAngularAccelerometers);
         valid |= impl->view(priv->iThreeAxisGyroscopes);
         valid |= impl->view(priv->iThreeAxisLinearAccelerometers);
         valid |= impl->view(priv->iThreeAxisMagnetometers);
-        valid |= impl->view(priv->iOrientationSensors);
-        valid |= impl->view(priv->iTemperatureSensors);
-        valid |= impl->view(priv->iSixAxisForceTorqueSensors);
-        valid |= impl->view(priv->iContactLoadCellArrays);
-        valid |= impl->view(priv->iEncoderArrays);
-        valid |= impl->view(priv->iSkinPatches);
-        valid |= impl->view(priv->iPositionSensors);
     }
 }
 
@@ -188,6 +192,42 @@ yarp::dev::IVelocityDirectRaw * RawDevice::getHandle() const
 // multiple analog sensors interfaces
 
 template<>
+yarp::dev::IContactLoadCellArrays * RawDevice::getHandle() const
+{ return priv->iContactLoadCellArrays; }
+
+template<>
+yarp::dev::IEncoderArrays * RawDevice::getHandle() const
+{ return priv->iEncoderArrays; }
+
+template<>
+yarp::dev::ILinearVelocitySensors * RawDevice::getHandle() const
+{ return priv->iLinearVelocitySensors; }
+
+template<>
+yarp::dev::IOrientationSensors * RawDevice::getHandle() const
+{ return priv->iOrientationSensors; }
+
+template<>
+yarp::dev::IPositionSensors * RawDevice::getHandle() const
+{ return priv->iPositionSensors; }
+
+template<>
+yarp::dev::ISixAxisForceTorqueSensors * RawDevice::getHandle() const
+{ return priv->iSixAxisForceTorqueSensors; }
+
+template<>
+yarp::dev::ISkinPatches * RawDevice::getHandle() const
+{ return priv->iSkinPatches; }
+
+template<>
+yarp::dev::ITemperatureSensors * RawDevice::getHandle() const
+{ return priv->iTemperatureSensors; }
+
+template<>
+yarp::dev::IThreeAxisAngularAccelerometers * RawDevice::getHandle() const
+{ return priv->iThreeAxisAngularAccelerometers; }
+
+template<>
 yarp::dev::IThreeAxisGyroscopes * RawDevice::getHandle() const
 { return priv->iThreeAxisGyroscopes; }
 
@@ -198,33 +238,5 @@ yarp::dev::IThreeAxisLinearAccelerometers * RawDevice::getHandle() const
 template<>
 yarp::dev::IThreeAxisMagnetometers * RawDevice::getHandle() const
 { return priv->iThreeAxisMagnetometers; }
-
-template<>
-yarp::dev::IOrientationSensors * RawDevice::getHandle() const
-{ return priv->iOrientationSensors; }
-
-template<>
-yarp::dev::ITemperatureSensors * RawDevice::getHandle() const
-{ return priv->iTemperatureSensors; }
-
-template<>
-yarp::dev::ISixAxisForceTorqueSensors * RawDevice::getHandle() const
-{ return priv->iSixAxisForceTorqueSensors; }
-
-template<>
-yarp::dev::IContactLoadCellArrays * RawDevice::getHandle() const
-{ return priv->iContactLoadCellArrays; }
-
-template<>
-yarp::dev::IEncoderArrays * RawDevice::getHandle() const
-{ return priv->iEncoderArrays; }
-
-template<>
-yarp::dev::ISkinPatches * RawDevice::getHandle() const
-{ return priv->iSkinPatches; }
-
-template<>
-yarp::dev::IPositionSensors * RawDevice::getHandle() const
-{ return priv->iPositionSensors; }
 
 } // namespace roboticslab

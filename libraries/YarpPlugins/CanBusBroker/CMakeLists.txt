@@ -55,16 +55,18 @@ if(NOT SKIP_CanBusBroker)
                                         motor/IVelocityDirectImpl.cpp)
 
     # multiple analog sensors interfaces
-    target_sources(CanBusBroker PRIVATE sensor/IThreeAxisGyroscopesImpl.cpp
-                                        sensor/IThreeAxisLinearAccelerometersImpl.cpp
-                                        sensor/IThreeAxisMagnetometersImpl.cpp
-                                        sensor/IOrientationSensorsImpl.cpp
-                                        sensor/ITemperatureSensorsImpl.cpp
-                                        sensor/ISixAxisForceTorqueSensorsImpl.cpp
-                                        sensor/IContactLoadCellArraysImpl.cpp
+    target_sources(CanBusBroker PRIVATE sensor/IContactLoadCellArraysImpl.cpp
                                         sensor/IEncoderArraysImpl.cpp
+                                        sensor/IOrientationSensorsImpl.cpp
+                                        sensor/IPositionSensorsImpl.cpp
+                                        sensor/ISixAxisForceTorqueSensorsImpl.cpp
+                                        sensor/ILinearVelocitySensorsImpl.cpp
                                         sensor/ISkinPatchesImpl.cpp
-                                        sensor/IPositionSensorsImpl.cpp)
+                                        sensor/ITemperatureSensorsImpl.cpp
+                                        sensor/IThreeAxisAngularAccelerometersImpl.cpp
+                                        sensor/IThreeAxisGyroscopesImpl.cpp
+                                        sensor/IThreeAxisLinearAccelerometersImpl.cpp
+                                        sensor/IThreeAxisMagnetometersImpl.cpp)
 
     target_include_directories(CanBusBroker PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 

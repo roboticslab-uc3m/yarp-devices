@@ -64,11 +64,13 @@ class CanBusBroker : public yarp::dev::DeviceDriver,
                      // multiple analog sensors interfaces
                      public yarp::dev::IContactLoadCellArrays,
                      public yarp::dev::IEncoderArrays,
+                     public yarp::dev::ILinearVelocitySensors,
                      public yarp::dev::IOrientationSensors,
                      public yarp::dev::IPositionSensors,
                      public yarp::dev::ISixAxisForceTorqueSensors,
                      public yarp::dev::ISkinPatches,
                      public yarp::dev::ITemperatureSensors,
+                     public yarp::dev::IThreeAxisAngularAccelerometers,
                      public yarp::dev::IThreeAxisGyroscopes,
                      public yarp::dev::IThreeAxisLinearAccelerometers,
                      public yarp::dev::IThreeAxisMagnetometers
@@ -373,6 +375,22 @@ public:
     std::size_t getEncoderArraySize(std::size_t sens_index) const override;
 #endif
 
+    // --------- ILinearVelocitySensors declarations. Implementation in ILinearVelocitySensorsImpl.cpp ---------
+
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
+    yarp::dev::ReturnValue getNrOfLinearVelocitySensors(std::size_t & num) const override;
+    yarp::dev::MAS_status getLinearVelocitySensorStatus(std::size_t sens_index) const override;
+    yarp::dev::ReturnValue getLinearVelocitySensorName(std::size_t sens_index, std::string & name) const override;
+    yarp::dev::ReturnValue getLinearVelocitySensorFrameName(std::size_t sens_index, std::string & frameName) const override;
+    yarp::dev::ReturnValue getLinearVelocitySensorMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const override;
+#else
+    std::size_t getNrOfLinearVelocitySensors() const override;
+    yarp::dev::MAS_status getLinearVelocitySensorStatus(std::size_t sens_index) const override;
+    bool getLinearVelocitySensorName(std::size_t sens_index, std::string & name) const override;
+    bool getLinearVelocitySensorFrameName(std::size_t sens_index, std::string & frameName) const override;
+    bool getLinearVelocitySensorMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const override;
+#endif
+
     // --------- IOrientationSensors declarations. Implementation in IOrientationSensorsImpl.cpp ---------
 
 #if YARP_VERSION_COMPARE(>=, 4, 1, 0)
@@ -453,6 +471,22 @@ public:
     bool getTemperatureSensorFrameName(std::size_t sens_index, std::string & frameName) const override;
     bool getTemperatureSensorMeasure(std::size_t sens_index, double & out, double & timestamp) const override;
     bool getTemperatureSensorMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const override;
+#endif
+
+    // --------- IThreeAxisAngularAccelerometers declarations. Implementation in IThreeAxisAngularAccelerometersImpl.cpp ---------
+
+#if YARP_VERSION_COMPARE(>=, 4, 1, 0)
+    yarp::dev::ReturnValue getNrOfThreeAxisAngularAccelerometers(std::size_t & num) const override;
+    yarp::dev::MAS_status getThreeAxisAngularAccelerometerStatus(std::size_t sens_index) const override;
+    yarp::dev::ReturnValue getThreeAxisAngularAccelerometerName(std::size_t sens_index, std::string & name) const override;
+    yarp::dev::ReturnValue getThreeAxisAngularAccelerometerFrameName(std::size_t sens_index, std::string & frameName) const override;
+    yarp::dev::ReturnValue getThreeAxisAngularAccelerometerMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const override;
+#else
+    std::size_t getNrOfThreeAxisAngularAccelerometers() const override;
+    yarp::dev::MAS_status getThreeAxisAngularAccelerometerStatus(std::size_t sens_index) const override;
+    bool getThreeAxisAngularAccelerometerName(std::size_t sens_index, std::string & name) const override;
+    bool getThreeAxisAngularAccelerometerFrameName(std::size_t sens_index, std::string & frameName) const override;
+    bool getThreeAxisAngularAccelerometerMeasure(std::size_t sens_index, yarp::sig::Vector & out, double & timestamp) const override;
 #endif
 
     // --------- IThreeAxisGyroscopes declarations. Implementation in IThreeAxisGyroscopesImpl.cpp ---------
